@@ -1,0 +1,105 @@
+name: build and test
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc simavr libsimavr-dev libelf-dev pkg-config
+      - name: build
+        run: make -C firmware && make -C firmware size
+      - name: simulator tests
+        run: make -C firmware test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: PC software against the firmware running in the simulator
+        run: |
+          pip install ./host pytest
+          cd host
+          REDLED_SIMBRIDGE=../firmware/test/build/simbridge REDLED_ELF=../firmware/build/redled.elf \
+            pytest -q tests/test_firmware_sim.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware/build/redled.hex
+
+  python-tests:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install
+        run: pip install ./host pytest
+      - name: tests
+        run: cd host && pytest -q
+
+  windows-exe:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8.10"       # last Python for Windows 7
+          architecture: x86              # 32-bit: runs on 32- and 64-bit Windows
+      - name: build
+        shell: cmd
+        run: host\packaging\build_windows.bat
+      - name: smoke test
+        shell: cmd
+        run: host\dist\redled-cli.exe --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            host/dist/RedLED.exe
+            host/dist/redled-cli.exe
+
+  linux-binary:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+      - name: build
+        run: sh host/packaging/build_linux.sh
+      - name: smoke test
+        run: host/dist/redled-cli --version && timeout 30 host/dist/redled-cli SIM --start --minutes 0.05 < /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            host/dist/RedLED
+            host/dist/redled-cli
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [firmware, python-tests, windows-exe, linux-binary]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/firmware/redled.hex
+            artifacts/windows/RedLED.exe
+            artifacts/windows/redled-cli.exe
+            artifacts/linux/RedLED
+            artifacts/linux/redled-cli

@@ -1,0 +1,87 @@
+<img src="docs/img/icon.png" width="64" align="right">
+
+# redled
+
+Firmware and PC software for the **redled flicker LED stimulator**: an ATmega8A
+board with a 3-digit display, a rotary knob and two buttons that drives an LED
+array with a square-wave flicker (1-100 Hz) at a set brightness, plus a
+"centre" LED that flashes at random intervals. The board connects to the PC
+over USB.
+
+![RedLED Control](docs/img/gui.png)
+
+## What is in here
+
+**Firmware 6** (`firmware/`)
+
+- Exact flicker frequency: the chip's RC oscillator is calibrated (factory
+  calibration loaded at boot, plus a measured clock value stored on the chip),
+  so 40 Hz is 40.00 Hz, not 38-41 Hz.
+- Frequency changes without a short or long half-cycle; start/stop from the PC
+  or the panel; "OFF" on the display when stopped.
+- Every flicker edge is reported to the PC with a cycle number, so lost
+  markers are detected and cycles can be counted exactly.
+- Settings, panel lock and run state survive power cuts and resets; every
+  restart is reported with its cause (power, brown-out, reset pin, watchdog).
+- Watchdog, brown-out reset, debounced buttons, flicker-free 333 Hz display.
+- Tested in an AVR simulator against the compiled firmware (42 checks).
+
+**RedLED Control** (`host/`) for Windows 7-11 and Linux
+
+- Finds the board, connects, and detects the serial speed automatically.
+- Frequency, brightness, centre-LED sequence, panel lock, start/stop, timed runs.
+- Live measured frequency and a 5-minute chart, cycle count.
+- Alarms for board resets, stalled flicker and lost markers; after a reset the
+  settings are restored and confirmed automatically.
+- Recording to CSV (every flicker edge, setting change, alarm and marker) with
+  a JSON file of session details; markers with F2.
+- One-click clock calibration.
+- `redled-cli` for scripted sessions, and a simulated board (`SIM`) to try
+  everything without hardware.
+
+## Quick start
+
+1. **Flash the firmware once** with an ISP programmer (USBasp or similar):
+   `firmware/scripts/flash.bat usbasp` on Windows or
+   `sh firmware/scripts/flash.sh -c usbasp` on Linux. Details:
+   [docs/flashing.md](docs/flashing.md).
+2. **Install the PC software**: `RedLED.exe` from the
+   [releases](../../releases) (Windows, no Python needed), the Linux binary, or
+   `pip install ./host`. See [docs/install.md](docs/install.md).
+3. **Connect the board's USB cable**, start RedLED Control, pick the port and
+   press *Connect*.
+4. **Calibrate the clock once** (*Board > Calibrate clock*, 60 s, after a
+   10-minute warm-up). See [docs/calibration.md](docs/calibration.md).
+5. Set the frequency and brightness, start *Recording*, press *Start*.
+
+No board at hand? Pick *SIM* in the port list, or run `redled-cli SIM --start`.
+
+## Documentation
+
+| | |
+|---|---|
+| [docs/install.md](docs/install.md) | installing on Windows 7+ and Linux, USB drivers |
+| [docs/usage.md](docs/usage.md) | the GUI, the command line, the front panel |
+| [docs/hardware.md](docs/hardware.md) | the board, pins, USB connection |
+| [docs/flashing.md](docs/flashing.md) | programmer, fuses, flashing |
+| [docs/calibration.md](docs/calibration.md) | why and how the clock is calibrated |
+| [docs/data-format.md](docs/data-format.md) | the CSV and JSON files, analysis example |
+| [docs/protocol.md](docs/protocol.md) | the serial protocol |
+| [docs/development.md](docs/development.md) | building, tests, simulator, releases |
+
+## Repository layout
+
+```
+firmware/
+  src/            firmware 6 (C, avr-gcc)
+  test/           simulator test harness (simavr)
+  scripts/        flash and fuse scripts for Windows and Linux
+  prebuilt/       redled.hex, ready to flash
+host/
+  redled/         Python package: protocol, board link, GUI, CLI, simulated board
+  tests/          pytest suite (runs against the simulated board)
+  packaging/      PyInstaller builds for Windows and Linux
+docs/
+.github/workflows/ci.yml   builds and tests everything; releases on version tags
+shell.nix                  development environment for NixOS / Nix
+```

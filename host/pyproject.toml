@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redled"
+version = "1.0.0"
+description = "Control, monitoring and logging for the redled flicker LED stimulator"
+readme = "README.md"
+requires-python = ">=3.8"          # 3.8 is the last Python that runs on Windows 7
+dependencies = ["pyserial>=3.4"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+redled-cli = "redled.cli:main"
+
+[project.gui-scripts]
+redled-gui = "redled.gui:main"
+
+[tool.setuptools]
+packages = ["redled"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

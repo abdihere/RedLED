@@ -1,0 +1,24 @@
+# firmware
+firmware/build/
+firmware/test/build/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.pytest_cache/
+host/build/
+host/dist/
+*.spec
+
+# recordings made while testing
+redled_*.csv
+redled_*.json
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
