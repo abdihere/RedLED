@@ -24,7 +24,7 @@ import symlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.dirname(HERE)
 LIB = os.path.join(HW, "lib", "redled.pretty")
-FREEROUTING = os.environ.get("FREEROUTING", "/opt/fr/freerouting.jar")
+FREEROUTING = os.environ.get("FREEROUTING", "")
 
 
 def mm(v):
@@ -433,7 +433,9 @@ def drc(path, out):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     rpt = os.path.join(out, "drc.txt")
     pcbnew.WriteDRCReport(board, rpt, pcbnew.EDA_UNITS_MILLIMETRES, True)
-    txt = open(rpt).read()
+    txt = open(rpt).read().replace(os.path.dirname(path) + os.sep, "")
+    with open(rpt, "w") as f:
+        f.write(txt)
     counts = {k: int(v) for v, k in re.findall(r"\*\* Found (\d+) (\w[\w ]*?)\s*\*\*", txt)}
     return txt, counts
 

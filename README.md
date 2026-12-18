@@ -1,4 +1,4 @@
-<img src="docs/img/icon.png" width="64" align="right">
+![redled](docs/img/header.png)
 
 # redled
 

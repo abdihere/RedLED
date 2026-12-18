@@ -1,4 +1,4 @@
-** Drc report for /home/claude/redled/hardware/panel/redled-panel.kicad_pcb **
+** Drc report for redled-panel.kicad_pcb **
 ** Created on 2026-12-18 15:38:57 **
 
 ** Found 0 DRC violations **

@@ -1,4 +1,4 @@
-** Drc report for /home/claude/redled/hardware/controller/redled-controller.kicad_pcb **
+** Drc report for redled-controller.kicad_pcb **
 ** Created on 2026-12-18 15:38:54 **
 
 ** Found 36 DRC violations **
