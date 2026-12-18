@@ -1,15 +1,15 @@
 # Hardware (KiCad 7)
 
-A reconstruction of the redled stimulator in KiCad, from photos of the original
-(ZECI) boards and the firmware's pin map. It is laid out like the original and
+A reconstruction of the stimulator in KiCad, from photos of the original boards
+and the firmware's pin map. It is laid out like the original and
 runs firmware 6 unchanged, with a USB-C port on the board instead of an external
 USB-serial adapter.
 
 | | |
 |---|---|
-| `controller/` | control board, 100 x 65 mm, 2 layers |
+| `controller/` | control board, 109 x 73 mm, 2 layers |
 | `panel/` | LED panel, 120 x 120 mm, 2 layers: 10 x 10 white 5 mm LEDs + a 3 mm centre LED |
-| `lib/redled.pretty` | footprints not in the KiCad library (rocker switch, 0.28" 3-digit display) |
+| `lib/redled.pretty` | footprints not in the KiCad library (rocker switch, 0.28" 3-digit display, spacer contact) |
 | `scripts/` | the generator: `design.py` describes both boards; schematics and PCBs are built from it |
 | `*/output/` | schematic PDF, parts list (CSV), DRC report, gerbers + drill (zip), front/back views |
 
@@ -45,8 +45,25 @@ USB-C CC resistors.
 LED panel: 50 strings of 2 white LEDs with 330 Ω (about 17 mA each, about 0.9 A
 at 12 V for the full panel, so use a 12 V supply of at least 1.5 A). +12 V
 reaches the resistors through the back copper pour and the LED return the
-cathodes through the front pour. Three wires to the controller: +12 V, LED−
-(MOSFET drain), centre LED cathode.
+cathodes through the front pour.
+
+### Spacers: how the boards connect
+
+There are no wires between the boards. The panel is mounted back to back on
+the controller with four M3 metal spacers, and the spacers carry the
+connections. Both boards have plated 5.6 mm pads around the spacer holes:
+
+| controller hole (seen from its front) | panel hole (seen from the LED side) | net |
+|---|---|---|
+| top left | top right | +12 V |
+| top right | top left | centre LED cathode (CEN−) |
+| bottom left | bottom right | LED return (LED−, MOSFET drain) |
+| bottom right | bottom left | GND on the controller, mechanical only on the panel |
+
+The left and right swap because the boards face away from each other. The
+pattern is 102 x 66 mm, with the panel's spacers between LED rows 2-3 and 8-9.
+Use metal spacers and screws with good contact (no paint, washers on bare
+pads); the LED return carries up to 0.9 A.
 
 ### Not known from the photos
 
@@ -55,7 +72,10 @@ cathodes through the front pour. Three wires to the controller: +12 V, LED−
   work; measure the original if you need to match its brightness.
 - The display pinout: the footprint uses the common CA56-12 pinout (12 pins,
   pin 6 unused). Check it against the display you buy.
-- Board outline and hole positions are scaled from the photos (about ±2 mm).
+- Board outline and spacer positions are scaled from the photos (about ±2 mm).
+  Measure the spacer spacing on your boards before ordering: it is set in
+  `design.py` (`CTRL_W`, `CTRL_H`, `HOLE_INSET`) and both boards follow it.
+- Which spacer carries which net on the original.
 
 ## Routing the controller
 
@@ -68,7 +88,7 @@ Freerouting autorouter:
 4. *File > Import > Specctra Session*, then *Edit > Fill All Zones* and run DRC.
 
 Power nets have wider tracks set in the net classes (1.0-1.2 mm for 12 V and
-the LED return).
+the LED return, which come in at the spacer pads).
 
 `scripts/pcbgen.py` can do this automatically when a Freerouting `.jar` is
 given: `FREEROUTING=/path/freerouting.jar python3 pcbgen.py controller`.

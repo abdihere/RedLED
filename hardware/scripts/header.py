@@ -1,4 +1,4 @@
-"""Draw docs/img/header.png: the controller and the LED panel, lit, for the README.
+"""Draw docs/img/header.png: the LED panel and the controller, for the README.
 
 Positions come from design.py, so the picture follows the real layout.
   pip install cairocffi && python3 header.py
@@ -96,6 +96,25 @@ def seven(c, x, y, w, h, ch):
         c.fill()
 
 
+def screw(c, x, y):
+    r = 2.75 * S
+    c.set_source_rgba(0, 0, 0, 0.3)
+    c.arc(x + 2, y + 3, r, 0, 2 * math.pi)
+    c.fill()
+    g = cairo.RadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r)
+    g.add_color_stop_rgb(0, 0.95, 0.95, 0.96)
+    g.add_color_stop_rgb(1, 0.58, 0.59, 0.62)
+    c.set_source(g)
+    c.arc(x, y, r, 0, 2 * math.pi)
+    c.fill()
+    c.set_source_rgb(0.35, 0.36, 0.38)
+    c.set_line_width(2.2)
+    for a in (math.pi / 4, -math.pi / 4):
+        c.move_to(x - r * 0.55 * math.cos(a), y - r * 0.55 * math.sin(a))
+        c.line_to(x + r * 0.55 * math.cos(a), y + r * 0.55 * math.sin(a))
+    c.stroke()
+
+
 def panel(c, ox, oy):
     b = design.panel()
     w, h = b.width * S, b.height * S
@@ -110,12 +129,14 @@ def panel(c, ox, oy):
         c.set_source_rgb(0.55, 0.56, 0.55)
         c.arc(ox + hx * S, oy + hy * S, 1.6 * S, 0, 2 * math.pi)
         c.fill()
+    for p in b.parts:
+        if p.ref.startswith("H"):
+            screw(c, ox + p.x * S, oy + p.y * S)
     leds = [p for p in b.parts if p.ref.startswith("D")]
     for p in leds:                                     # halos first, then the LEDs on top
         glow(c, ox + p.x * S, oy + p.y * S, 8.5 * S, (1.0, 1.0, 1.0), 0.75)
     for p in leds:
         led(c, ox + p.x * S, oy + p.y * S, 3.0 if p.ref == "D101" else 5.0)
-    return ox + 60 * S, oy + 4.2 * S                   # the connector, for the wires
 
 
 def controller(c, ox, oy):
@@ -136,13 +157,12 @@ def controller(c, ox, oy):
         c.move_to(ox + x1 * S, oy + y1 * S)
         c.line_to(ox + x2 * S, oy + y2 * S)
         c.stroke()
-    for (hx, hy) in b.holes:
-        c.set_source_rgb(0.75, 0.75, 0.73)
-        c.arc(ox + hx * S, oy + hy * S, 3.0 * S, 0, 2 * math.pi)
-        c.fill()
-        c.set_source_rgb(*bg)
-        c.arc(ox + hx * S, oy + hy * S, 1.6 * S, 0, 2 * math.pi)
-        c.fill()
+    for p in b.parts:
+        if p.ref.startswith("H"):
+            c.set_source_rgb(0.86, 0.80, 0.62)
+            c.arc(ox + p.x * S, oy + p.y * S, 2.8 * S, 0, 2 * math.pi)
+            c.fill()
+            screw(c, ox + p.x * S, oy + p.y * S)
     P = {p.ref: p for p in b.parts}
 
     def at(ref):
@@ -265,10 +285,6 @@ def controller(c, ox, oy):
     c.set_source_rgb(0.15, 0.15, 0.16)
     rrect(c, x - 3.3 * S, oy - 1.2 * S, 6.6 * S, 2.2 * S, 4)
     c.fill()
-    x, y = at("J2")
-    c.set_source_rgb(0.96, 0.95, 0.90)
-    c.rectangle(x - 5 * S, y - 2.9 * S, 10 * S, 5.8 * S)
-    c.fill()
     # mode LEDs: HERTZ lit
     x, y = at("D2")
     glow(c, x, y, 9 * S, (1, 1, 1), 0.45)
@@ -278,25 +294,6 @@ def controller(c, ox, oy):
     for (s, tx, ty, size, side, rot) in b.texts:
         if side == "F":
             text(c, s, ox + tx * S, oy + ty * S + size * S * 0.35, size * S * 0.95)
-    return ox + P["J2"].x * S, oy + P["J2"].y * S
-
-
-def wires(c, a, b):
-    for i, rgb in enumerate(((0.85, 0.12, 0.10), (0.08, 0.08, 0.09), (0.95, 0.95, 0.95))):
-        dx = (i - 1) * 2.5 * S
-        x0, y0 = a[0] + dx, a[1]
-        x1, y1 = b[0] + dx, b[1]
-        c.set_line_cap(cairo.LINE_CAP_ROUND)
-        c.set_source_rgba(0, 0, 0, 0.35)
-        c.set_line_width(9)
-        c.move_to(x0 + 3, y0 + 5)
-        c.curve_to(x0 + 3, y0 - 75, x1 + 3, y1 - 330, x1 + 3, y1 + 5)
-        c.stroke()
-        c.set_source_rgb(*rgb)
-        c.set_line_width(7)
-        c.move_to(x0, y0)
-        c.curve_to(x0, y0 - 75, x1, y1 - 330, x1, y1)
-        c.stroke()
 
 
 def main():
@@ -307,15 +304,13 @@ def main():
     g.add_color_stop_rgb(1, 0.05, 0.06, 0.07)
     c.set_source(g)
     c.paint()
-    glow(c, 330, 330, 520, (0.55, 0.70, 1.0), 0.16)
+    glow(c, 560, 320, 560, (0.55, 0.70, 1.0), 0.16)
 
-    p_conn = panel(c, 70, 60)
-    c_conn = controller(c, 1320 - 50 * S, 250)
-    wires(c, p_conn, c_conn)
-
-    text(c, "redled", 655, 330, 96, (0.97, 0.97, 0.97), bold=True, anchor="start")
-    text(c, "flicker LED stimulator", 660, 378, 30, (0.78, 0.80, 0.84), anchor="start")
-    text(c, "firmware  \u00b7  PC software  \u00b7  hardware", 660, 418, 22, (0.55, 0.58, 0.64), anchor="start")
+    pw = design.panel().width * S
+    cw = design.CTRL_W * S
+    gap = (W - pw - cw) / 3
+    panel(c, gap, (H - pw) / 2)
+    controller(c, 2 * gap + pw, (H - design.CTRL_H * S) / 2)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     surf.write_to_png(OUT)
     print(OUT)

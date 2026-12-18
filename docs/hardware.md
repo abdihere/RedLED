@@ -1,5 +1,7 @@
 # The board
 
+Two boards mounted back to back on four metal spacers, which also carry the
+connections between them (+12 V, LED return, centre LED). The control board:
 ATmega8A at 8 MHz on its internal RC oscillator, 3-digit 7-segment display,
 rotary encoder, MODE and CENTRE buttons, HERTZ and LUMEN mode LEDs, the LED
 array driver (flicker + brightness) and a centre LED. The microcontroller's

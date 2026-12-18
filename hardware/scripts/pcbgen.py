@@ -106,6 +106,23 @@ def make_library():
     fp.Value().SetLayer(pcbnew.F_Fab)
     pcbnew.FootprintSave(LIB, fp)
 
+    # M3 metal spacer used as a contact between the boards: plated hole, 5.6 mm pad
+    fp = pcbnew.FOOTPRINT(None)
+    fp.SetFPID(pcbnew.LIB_ID("redled", "Spacer_M3_Pad5.6"))
+    fp.SetDescription("M3 spacer/standoff as an electrical contact between stacked boards")
+    _pad(fp, 1, 0, 0, 5.6, 3.2)
+    c = pcbnew.FP_SHAPE(fp, pcbnew.SHAPE_T_CIRCLE)
+    c.SetLayer(pcbnew.B_CrtYd)                # the spacer body is on the back
+    c.SetStart0(V(0, 0))
+    c.SetEnd0(V(3.0, 0))
+    c.SetWidth(mm(0.05))
+    fp.Add(c)
+    fp.Reference().SetPos0(V(0, -4))
+    fp.Reference().SetVisible(False)
+    fp.Value().SetPos0(V(0, 4))
+    fp.Value().SetLayer(pcbnew.F_Fab)
+    pcbnew.FootprintSave(LIB, fp)
+
 
 def load_footprint(fpid):
     lib, name = fpid.split(":")
@@ -216,7 +233,7 @@ def build(b, out_dir):
     for i, (x, y) in enumerate(b.holes):
         fp = load_footprint("MountingHole:MountingHole_3.2mm_M3")
         board.Add(fp)
-        fp.SetReference("H%d" % (i + 1))
+        fp.SetReference("MH%d" % (i + 1))
         fp.SetPosition(V(x, y))
         fp.Reference().SetVisible(False)
     for t in b.texts:
@@ -233,7 +250,6 @@ def build(b, out_dir):
     tb = board.GetTitleBlock()
     tb.SetTitle(b.title)
     tb.SetRevision("1")
-    tb.SetCompany("redled - reconstruction of the ZECI flicker LED stimulator")
 
     ds = board.GetDesignSettings()
     ds.m_TrackMinWidth = mm(0.2)
@@ -397,8 +413,8 @@ def route_panel(path):
                                          (ca[1].GetPosition().x, ca[1].GetPosition().y)], 0.4)
     ck = sorted([p for r, p in pads["CEN_K"]], key=lambda p: p.GetPosition().y)
     top, led = ck[0].GetPosition(), ck[1].GetPosition()
-    add_track(board, nets["CEN_K"], F, [(led.x, led.y), (led.x, top.y + mm(3.0)),
-                                         (top.x, top.y + mm(3.0)), (top.x, top.y)], 0.4)
+    lane = top.y                              # the spacer row lies between LED rows 2 and 3
+    add_track(board, nets["CEN_K"], F, [(led.x, led.y), (led.x, lane), (top.x, lane), (top.x, top.y)], 0.4)
     pcbnew.SaveBoard(path, board)
     return board
 

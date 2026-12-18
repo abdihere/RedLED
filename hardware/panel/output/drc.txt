@@ -1,7 +1,52 @@
 ** Drc report for redled-panel.kicad_pcb **
-** Created on 2026-12-18 15:38:57 **
+** Created on 2026-12-18 15:53:20 **
 
-** Found 0 DRC violations **
+** Found 15 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(9.0000 mm, 31.5000 mm): PCB Text 'CEN-' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(111.0000 mm, 31.5000 mm): PCB Text '+12V' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(111.0000 mm, 88.5000 mm): PCB Text 'LED-' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.5050 mm, 98.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.5050 mm, 91.4600 mm): Reference 'D71'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.5050 mm, 87.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.4950 mm, 87.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.5050 mm, 25.4600 mm): Reference 'D11'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.5050 mm, 21.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.4950 mm, 94.5400 mm): Reference 'D90'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.4950 mm, 98.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.4950 mm, 28.5400 mm): Reference 'D30'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.4950 mm, 32.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.4950 mm, 21.5000 mm): Arc on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.5050 mm, 32.5000 mm): Arc on F.Silkscreen
 
 ** Found 0 unconnected pads **
 

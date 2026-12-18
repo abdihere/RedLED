@@ -4,11 +4,8 @@
   (uuid "5033f35e-3320-57e2-a052-7e06f5677f55")
   (paper "A3")
   (title_block
-    (title "redled controller")
-    (rev "1")
-    (company "redled - reconstruction of the ZECI flicker LED stimulator")
-    (comment 1 "Generated from hardware/scripts/design.py - edit that file, not this one")
-    (comment 2 "Every pin carries a net label; labels with the same name are connected"))
+    (title "Controller")
+    (rev "1"))
   (lib_symbols
     (symbol "Connector:Barrel_Jack"
       (pin_names
@@ -589,112 +586,6 @@
               (font
                 (size 1.27 1.27))))
           (number "S1"
-            (effects
-              (font
-                (size 1.27 1.27)))))))
-    (symbol "Connector_Generic:Conn_01x03"
-      (pin_names
-        (offset 1.016) hide)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "J"
-        (at 0 5.08 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Value" "Conn_01x03"
-        (at 0 -5.08 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "Datasheet" "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_keywords" "connector"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_fp_filters" "Connector*:*_1x??_*"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (symbol "Conn_01x03_1_1"
-        (rectangle
-          (start -1.27 -2.413)
-          (end 0 -2.667)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 0.127)
-          (end 0 -0.127)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 2.667)
-          (end 0 2.413)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 3.81)
-          (end 1.27 -3.81)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background)))
-        (pin passive line
-          (at -5.08 2.54 0)
-          (length 3.81)
-          (name "Pin_1"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -5.08 0 0)
-          (length 3.81)
-          (name "Pin_2"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -5.08 -2.54 0)
-          (length 3.81)
-          (name "Pin_3"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -2756,6 +2647,68 @@
               (font
                 (size 1.27 1.27))))
           (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Mechanical:MountingHole_Pad"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H"
+        (at 0 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MountingHole_Pad"
+        (at 0 4.445 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Mounting Hole with connection"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*Pad*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "MountingHole_Pad_0_1"
+        (circle
+          (center 0 1.27)
+          (radius 1.27)
+          (stroke
+            (width 1.27)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "MountingHole_Pad_1_1"
+        (pin input line
+          (at 0 -2.54 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -6705,93 +6658,30 @@
       (justify right bottom))
     (uuid "1016ae66-f6aa-5c08-af02-12d4f7635392"))
   (symbol
-    (lib_id "Connector_Generic:Conn_01x03")
-    (at 157.48 182.88 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "41c25f17-8bc2-5134-b0ef-3aedab483557")
-    (property "Reference" "J2"
-      (at 160.02 177.8 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Value" "LED panel"
-      (at 160.02 187.96 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-      (at 157.48 182.88 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" "~"
-      (at 157.48 182.88 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "2bc504e8-baf4-55b4-bffe-f19fe0950fa0"))
-    (pin "2"
-      (uuid "8fc1cbd6-4416-500e-91f4-67bdc8270dba"))
-    (pin "3"
-      (uuid "a87c8cbf-44f3-5838-85c5-1d424ce8adac"))
-    (instances
-      (project "redled-controller"
-        (path "/5033f35e-3320-57e2-a052-7e06f5677f55"
-          (reference "J2")
-          (unit 1)))))
-  (label "+12V"
-    (at 152.4 180.34 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "43271b76-574c-5c75-9eaf-da86c4043b50"))
-  (label "LED_K"
-    (at 152.4 182.88 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "c0567e84-098f-57a4-83e7-14c90e773fa3"))
-  (label "CEN_K"
-    (at 152.4 185.42 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "dda1816b-c8eb-5609-a34e-6783350e40fe"))
-  (symbol
     (lib_id "Device:RotaryEncoder_Switch")
-    (at 182.88 182.88 0)
+    (at 160.02 182.88 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "a325537b-e1f9-58d3-b36f-5d05a2fe2e59")
     (property "Reference" "ENC1"
-      (at 191.77 176.53 0)
+      (at 168.91 176.53 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "EC11 (push = MODE)"
-      (at 191.77 189.23 0)
+      (at 168.91 189.23 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
-      (at 182.88 182.88 0)
+      (at 160.02 182.88 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 182.88 182.88 0)
+      (at 160.02 182.88 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6811,70 +6701,70 @@
           (reference "ENC1")
           (unit 1)))))
   (label "ENC_A"
-    (at 175.26 180.34 180)
+    (at 152.4 180.34 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "cae73432-31b0-5182-b341-e2dbcb53b14e"))
+    (uuid "12486939-db6a-5a52-80e7-d885a9ee70a4"))
   (label "ENC_B"
-    (at 175.26 185.42 180)
+    (at 152.4 185.42 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "211415b1-783c-521e-b942-141aec2e2e72"))
+    (uuid "fea8bf0e-47eb-5eec-9fed-e9f287f4c62a"))
   (label "GND"
-    (at 175.26 182.88 180)
+    (at 152.4 182.88 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "ea353c6c-6640-548b-9966-2d49fd1ff1b4"))
+    (uuid "768f9a18-1764-53e3-b22d-90269e24d2d0"))
   (label "BTN_MODE"
-    (at 190.5 180.34 0)
+    (at 167.64 180.34 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "7f1f43b8-4e65-58bf-b9fa-79719ade0666"))
+    (uuid "fce8aca9-8064-5f67-b556-8b3c1ac7847c"))
   (label "GND"
-    (at 190.5 185.42 0)
+    (at 167.64 185.42 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "7d57c0ee-8599-5e53-8b77-ac4b1043ec60"))
+    (uuid "4d2b2235-ab94-55ab-9b87-1831b33cee3e"))
   (symbol
     (lib_id "Switch:SW_Push")
-    (at 226.06 180.34 0)
+    (at 203.2 180.34 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "6a1da74e-7290-53c2-9e48-3b232d460ba6")
     (property "Reference" "SW2"
-      (at 232.41 176.022 0)
+      (at 209.55 176.022 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "CENTRE"
-      (at 232.41 181.61 0)
+      (at 209.55 181.61 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
-      (at 226.06 180.34 0)
+      (at 203.2 180.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 226.06 180.34 0)
+      (at 203.2 180.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6888,46 +6778,46 @@
           (reference "SW2")
           (unit 1)))))
   (label "BTN_CENTRE"
-    (at 220.98 180.34 180)
+    (at 198.12 180.34 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "fc66a381-88b1-54bd-a35c-41f82fdd99bb"))
+    (uuid "ab3501c1-2527-52ac-955b-331ec78b4209"))
   (label "GND"
-    (at 231.14 180.34 0)
+    (at 208.28 180.34 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "2a16405f-518d-5b7d-b3f1-434027447dd9"))
+    (uuid "0576aaaa-05c0-5c19-8ae7-a18b251f27bf"))
   (symbol
     (lib_id "Device:LED")
-    (at 256.54 180.34 0)
+    (at 233.68 180.34 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "8b469997-c058-599a-8a4e-4214c8e69ea1")
     (property "Reference" "D2"
-      (at 261.62 177.8 0)
+      (at 238.76 177.8 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "HERTZ (white)"
-      (at 261.62 183.896 0)
+      (at 238.76 183.896 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "LED_THT:LED_D3.0mm"
-      (at 256.54 180.34 0)
+      (at 233.68 180.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 256.54 180.34 0)
+      (at 233.68 180.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6941,46 +6831,46 @@
           (reference "D2")
           (unit 1)))))
   (label "GND"
-    (at 252.73 180.34 180)
+    (at 229.87 180.34 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "b2f45bea-e8b6-5486-9c39-96cf4a7488d9"))
+    (uuid "4b5f0a3f-8da3-55d5-8d6c-a06eb990612f"))
   (label "LED_HZ_A"
-    (at 260.35 180.34 0)
+    (at 237.49 180.34 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "241ea09d-f185-5dc9-aeef-1f96c1398757"))
+    (uuid "fb7ec5d0-daf7-5fb3-9566-d4042567f721"))
   (symbol
     (lib_id "Device:LED")
-    (at 287.02 180.34 0)
+    (at 264.16 180.34 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "81bf0341-58a4-5ca1-9af1-29700789bf18")
     (property "Reference" "D3"
-      (at 292.1 177.8 0)
+      (at 269.24 177.8 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "LUMEN (red)"
-      (at 292.1 183.896 0)
+      (at 269.24 183.896 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "LED_THT:LED_D3.0mm"
-      (at 287.02 180.34 0)
+      (at 264.16 180.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 287.02 180.34 0)
+      (at 264.16 180.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6994,46 +6884,46 @@
           (reference "D3")
           (unit 1)))))
   (label "GND"
-    (at 283.21 180.34 180)
+    (at 260.35 180.34 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "48e9a6cd-c7a9-5152-9613-d4c214cc19cd"))
+    (uuid "811b569c-31c0-5e0c-a2d6-5fde5fea82c6"))
   (label "LED_LEVEL_A"
-    (at 290.83 180.34 0)
+    (at 267.97 180.34 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "8bf8b13c-f7ee-5030-ab68-01306c1f8c0e"))
+    (uuid "14983ada-3f87-5d19-9d18-30da53ad955e"))
   (symbol
     (lib_id "Device:R")
-    (at 314.96 190.5 0)
+    (at 292.1 190.5 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "99bb4684-4a8d-5977-bc18-c89be8bcafd0")
     (property "Reference" "R28"
-      (at 317.246 185.42 0)
+      (at 294.386 185.42 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "1k"
-      (at 317.246 195.58 0)
+      (at 294.386 195.58 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 314.96 190.5 0)
+      (at 292.1 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 314.96 190.5 0)
+      (at 292.1 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7047,46 +6937,46 @@
           (reference "R28")
           (unit 1)))))
   (label "LED_HZ"
-    (at 314.96 186.69 90)
+    (at 292.1 186.69 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "974bcfa0-4bfd-564a-a601-e9b313932f5c"))
+    (uuid "23781d8f-db83-5e4a-836c-3077e3c719fe"))
   (label "LED_HZ_A"
-    (at 314.96 194.31 270)
+    (at 292.1 194.31 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "d136fed3-eb7c-5fb2-a409-d65926ca06da"))
+    (uuid "c1d06bcc-bef8-5ca0-b93b-5061d6b5db9b"))
   (symbol
     (lib_id "Device:R")
-    (at 325.12 193.04 0)
+    (at 302.26 193.04 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "19d086a5-5723-5d5a-81e5-6adc65b2bfa0")
     (property "Reference" "R29"
-      (at 327.406 187.96 0)
+      (at 304.546 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "1k"
-      (at 327.406 198.12 0)
+      (at 304.546 198.12 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 325.12 193.04 0)
+      (at 302.26 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 325.12 193.04 0)
+      (at 302.26 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7100,21 +6990,193 @@
           (reference "R29")
           (unit 1)))))
   (label "LED_LEVEL"
-    (at 325.12 189.23 90)
+    (at 302.26 189.23 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "79a6fa60-222e-5e6c-a5e7-63de53138eac"))
+    (uuid "cfb04a1f-0374-5d96-8f0d-2fff67dc01bd"))
   (label "LED_LEVEL_A"
-    (at 325.12 196.85 270)
+    (at 302.26 196.85 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "42c1e6f5-81fa-5ccf-b42b-d06c06a126c8"))
+    (uuid "26c7e328-9b96-50da-ad19-98ddf114d792"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 312.42 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d04b4a40-1b7c-54d9-82be-d201e363fefa")
+    (property "Reference" "H1"
+      (at 313.69 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3"
+      (at 313.69 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 312.42 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 312.42 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "915e0c30-8aa3-52f0-a4a0-9ca7e2dbe4bc"))
+    (instances
+      (project "redled-controller"
+        (path "/5033f35e-3320-57e2-a052-7e06f5677f55"
+          (reference "H1")
+          (unit 1)))))
+  (label "+12V"
+    (at 312.42 182.88 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "b8205f8b-c8b5-513e-9d01-f495899381df"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 322.58 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "50e4641f-acb4-57c9-a9c6-e83f1cde37ca")
+    (property "Reference" "H2"
+      (at 323.85 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3"
+      (at 323.85 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 322.58 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 322.58 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ab6c0af4-4763-567b-8fbb-65e6f9c94cd0"))
+    (instances
+      (project "redled-controller"
+        (path "/5033f35e-3320-57e2-a052-7e06f5677f55"
+          (reference "H2")
+          (unit 1)))))
+  (label "CEN_K"
+    (at 322.58 182.88 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "da656efb-784c-52bc-b93f-feadf41b7307"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 330.2 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a1e80e2f-3be5-5f72-95a9-278263412ea3")
+    (property "Reference" "H3"
+      (at 331.47 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3"
+      (at 331.47 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 330.2 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 330.2 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5c72252f-ec28-52e4-9422-2cde19feaca0"))
+    (instances
+      (project "redled-controller"
+        (path "/5033f35e-3320-57e2-a052-7e06f5677f55"
+          (reference "H3")
+          (unit 1)))))
+  (label "LED_K"
+    (at 330.2 182.88 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "1fdfdee6-c473-55ac-8773-1443c028ee5c"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 340.36 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f510d9f0-6d98-58eb-8f5b-af46f4ae8341")
+    (property "Reference" "H4"
+      (at 341.63 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3"
+      (at 341.63 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 340.36 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 340.36 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3e87e97c-5e97-51a8-ada1-628dfd889dee"))
+    (instances
+      (project "redled-controller"
+        (path "/5033f35e-3320-57e2-a052-7e06f5677f55"
+          (reference "H4")
+          (unit 1)))))
+  (label "GND"
+    (at 340.36 182.88 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "49ce510a-6ab5-5123-87a1-facdbe7907d8"))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 299.72 226.06 0)
@@ -7201,13 +7263,6 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "4625a559-c761-532f-bb6f-ce0ff7695ce8"))
-  (text "Reconstruction from photos of the original board and from the firmware pin map (firmware/src/board.h).\nSame pin functions as the original, so firmware 6 runs unchanged. Additions: USB-C with CH340C (USB serial,\npowered from the board's 5 V), reverse-polarity diode D1. MODE is the encoder's push switch.\nLED array on = FLICKER (PB2) high AND PWM (PB3) low: R24 feeds the gate, Q5 pulls it low while PB3 is high.\nCentre LED: Q6 gate is driven by PB5's internal pull-up, as in the original firmware; R27 holds it off in reset.\nCheck the display pinout (CA56-12 style, pin 6 = 4th digit, unused) against the display you fit."
-    (at 25.4 236.22 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "80e7af9b-f400-5ffe-b0e1-d043acb29324"))
   (sheet_instances
     (path "/"
       (page "1"))))

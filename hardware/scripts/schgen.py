@@ -116,10 +116,7 @@ def build(b, out_dir):
     lib_ids = sorted(set(p.lib_id for p in b.parts) | {"power:PWR_FLAG"})
     sch = ["kicad_sch", ["version", 20230121], ["generator", "eeschema"], ["uuid", root],
            ["paper", Q(paper)],
-           ["title_block", ["title", Q(b.title)], ["rev", Q("1")],
-            ["company", Q("redled - reconstruction of the ZECI flicker LED stimulator")],
-            ["comment", 1, Q("Generated from hardware/scripts/design.py - edit that file, not this one")],
-            ["comment", 2, Q("Every pin carries a net label; labels with the same name are connected")]],
+           ["title_block", ["title", Q(b.title)], ["rev", Q("1")]],
            ["lib_symbols"] + [symlib.symbol(l) for l in lib_ids]]
 
     def add_symbol(lib_id, ref, value, footprint, x, y, pin_nums, uid, hide_ref=False):
@@ -167,31 +164,12 @@ def build(b, out_dir):
                    U(b.name, "flag", net), hide_ref=True)
         label(net, x, y, 90)
 
-    notes = NOTES.get(b.name)
-    if notes:
-        sch.append(["text", Q(notes), ["at", 25.4, snap(height - 60), 0],
-                    effects(justify=["left", "bottom"]), ["uuid", U(b.name, "notes")]])
     sch.append(["sheet_instances", ["path", Q("/"), ["page", Q("1")]]])
 
     path = os.path.join(out_dir, b.name + ".kicad_sch")
     with open(path, "w") as f:
         f.write(symlib.dump(sch) + "\n")
     return path, resolved, nc
-
-
-NOTES = {
-    "redled-controller": (
-        "Reconstruction from photos of the original board and from the firmware pin map (firmware/src/board.h).\n"
-        "Same pin functions as the original, so firmware 6 runs unchanged. Additions: USB-C with CH340C (USB serial,\n"
-        "powered from the board's 5 V), reverse-polarity diode D1. MODE is the encoder's push switch.\n"
-        "LED array on = FLICKER (PB2) high AND PWM (PB3) low: R24 feeds the gate, Q5 pulls it low while PB3 is high.\n"
-        "Centre LED: Q6 gate is driven by PB5's internal pull-up, as in the original firmware; R27 holds it off in reset.\n"
-        "Check the display pinout (CA56-12 style, pin 6 = 4th digit, unused) against the display you fit."),
-    "redled-panel": (
-        "10 x 10 white 5 mm LEDs in 50 strings of 2 (Vf about 3.1 V each) with 330 ohm: about 17 mA per string,\n"
-        "0.9 A for the whole panel at 12 V. Centre LED (3 mm) with 510 ohm, switched separately.\n"
-        "+12V reaches the resistors through the back copper pour, LED_K the cathodes through the front pour."),
-}
 
 
 def check(b, sch_path, resolved):

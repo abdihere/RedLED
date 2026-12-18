@@ -40,6 +40,28 @@ class Board(object):
         return p
 
 
+# controller size and the spacer pattern, scaled from the photos: the PROG
+# header's 2.54 mm pitch gives 7.4 px/mm, and the controller's corner holes
+# line up with the four inset screws of the LED panel (about 102 x 63-66 mm)
+CTRL_W, CTRL_H = 109.0, 73.0
+HOLE_INSET = 3.5
+SPACERS = {"TL": (HOLE_INSET, HOLE_INSET), "TR": (CTRL_W - HOLE_INSET, HOLE_INSET),
+           "BL": (HOLE_INSET, CTRL_H - HOLE_INSET), "BR": (CTRL_W - HOLE_INSET, CTRL_H - HOLE_INSET)}
+SPACER_DX = CTRL_W - 2 * HOLE_INSET          # 102 mm
+SPACER_DY = CTRL_H - 2 * HOLE_INSET          # 66 mm: panel spacers sit between LED rows
+
+
+def scale(b, fx, fy):
+    """Stretch a board drawn at the old estimate (100 x 65 mm) to its real size."""
+    b.width *= fx
+    b.height *= fy
+    for p in b.parts:
+        p.x, p.y = p.x * fx, p.y * fy
+    b.texts = [(t, x * fx, y * fy, size, side, rot) for (t, x, y, size, side, rot) in b.texts]
+    b.lines = [(x1 * fx, y1 * fy, x2 * fx, y2 * fy, side) for (x1, y1, x2, y2, side) in b.lines]
+    b.slots = [(x * fx, y * fy, w * fx, h) for (x, y, w, h) in b.slots]
+
+
 R0805 = "Resistor_SMD:R_0805_2012Metric"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 R1206 = "Resistor_SMD:R_1206_3216Metric"
@@ -50,11 +72,11 @@ SOT23 = "Package_TO_SOT_SMD:SOT-23"
 # controller board: 100 x 65 mm, like the original
 # --------------------------------------------------------------------------
 def controller():
-    b = Board("redled-controller", "redled controller", 100.0, 65.0)
-    b.holes = [(4, 4), (4, 61), (93, 4), (93, 61)]
+    b = Board("redled-controller", "Controller", 100.0, 65.0)
     b.slots = [(88.5, 9.0, 11.5, 1.6), (88.5, 54.4, 11.5, 1.6)]       # the two side slots
     b.power_nets = {"+12V": 1.0, "VIN_RAW": 1.0, "VIN_SW": 1.0, "LED_K": 1.2, "GND": 0.6,
                     "+5V": 0.5, "CEN_K": 0.4}
+    b.holes = []
     a = b.add
 
     # ---- power: 12 V jack, switch, reverse-polarity diode, 5 V regulator ----
@@ -140,10 +162,6 @@ def controller():
       {"G": "CENTRE", "S": "GND", "D": "CEN_K"}, sch=(300, 250))
     a("R27", "Device:R", "1M", R0805, 32.0, 35.0, 0, "B", {"1": "CENTRE", "2": "GND"}, sch=(285, 265))
 
-    # ---- connector to the LED panel ----
-    a("J2", "Connector_Generic:Conn_01x03", "LED panel", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-      33.0, 6.0, 0, "F", {"1": "+12V", "2": "LED_K", "3": "CEN_K"}, sch=(350, 240))
-
     # ---- front panel ----
     a("ENC1", "Device:RotaryEncoder_Switch", "EC11 (push = MODE)",
       "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
@@ -166,13 +184,20 @@ def controller():
         ("HERTZ", 79.0, 60.5, 1.0, "F", 0),
         ("LUMEN", 85.0, 60.5, 1.0, "F", 0),
         ("center led", 93.5, 50.0, 1.0, "F", 0),
-        ("redled", 44.0, 33.0, 2.5, "F", 0),
-        ("flicker LED stimulator", 44.0, 37.0, 1.0, "F", 0),
         ("USB", 60.0, 10.0, 1.0, "F", 0),
-        ("LED PANEL", 33.0, 11.0, 1.0, "F", 0),
-        ("redled controller v1  (reconstruction)", 50.0, 62.0, 1.0, "B", 0),
     ]
     b.lines = [(27.0, 2.0, 27.0, 63.0, "F"), (66.0, 2.0, 66.0, 63.0, "F")]
+    scale(b, CTRL_W / 100.0, CTRL_H / 65.0)
+
+    # The LED panel sits back to back on four metal spacers, which carry its
+    # connections. Seen from the controller's front the panel is mirrored, so
+    # the panel's top-right spacer lands on the controller's top-left hole.
+    for ref, (x, y), net in (("H1", SPACERS["TL"], "+12V"), ("H2", SPACERS["TR"], "CEN_K"),
+                             ("H3", SPACERS["BL"], "LED_K"), ("H4", SPACERS["BR"], "GND")):
+        a(ref, "Mechanical:MountingHole_Pad", "spacer M3", "redled:Spacer_M3_Pad5.6",
+          x, y, 0, "F", {"1": net}, sch=(0, 0))
+        b.texts.append((net.replace("_K", "-"),
+                        x + (6.5 if x < CTRL_W / 2 else -6.5), y, 1.0, "B", 0))
     return b
 
 
@@ -183,7 +208,7 @@ PITCH = 11.0
 
 
 def panel():
-    b = Board("redled-panel", "redled LED panel", 120.0, 120.0)
+    b = Board("redled-panel", "LED panel", 120.0, 120.0)
     b.holes = [(4.5, 4.5), (115.5, 4.5), (4.5, 115.5), (115.5, 115.5)]
     b.power_nets = {"+12V": 1.0, "LED_K": 1.0, "CEN_K": 0.4, "GND": 0.6}
     b.zones = []
@@ -214,12 +239,17 @@ def panel():
     a("D101", "Device:LED", "centre LED 3mm", "LED_THT:LED_D3.0mm", 60.0, 60.0, 0, "F",
       {"A": "CEN_A", "K": "CEN_K"}, sch=(310, 50))
     a("R51", "Device:R", "510", R1206, 60.0, 66.0, 90, "B", {"1": "CEN_A", "2": "+12V"}, sch=(310, 35))
-    a("J1", "Connector_Generic:Conn_01x03", "to controller", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-      60.0, 4.2, 0, "B", {"1": "+12V", "2": "LED_K", "3": "CEN_K"}, sch=(310, 80))
-    b.texts = [
-        ("redled LED panel v1  (reconstruction)", 60.0, 116.5, 1.2, "B", 0),
-        ("+12V  LED-  CEN-", 74.5, 4.3, 1.0, "B", 0),
-    ]
+    # spacer contacts, mirrored relative to the controller (back to back)
+    cx, cy = 60.0, 60.0
+    for ref, (sx, sy), net in (("H5", (-1, -1), "CEN_K"), ("H6", (1, -1), "+12V"),
+                               ("H7", (1, 1), "LED_K")):
+        a(ref, "Mechanical:MountingHole_Pad", "spacer M3", "redled:Spacer_M3_Pad5.6",
+          cx + sx * SPACER_DX / 2, cy + sy * SPACER_DY / 2, 0, "F", {"1": net}, sch=(0, 0))
+    a("H8", "Mechanical:MountingHole_Pad", "spacer M3 (mechanical)", "redled:Spacer_M3_Pad5.6",
+      cx - SPACER_DX / 2, cy + SPACER_DY / 2, 0, "F", {}, sch=(0, 0))
+    b.texts = [("CEN-", cx - SPACER_DX / 2, cy - SPACER_DY / 2 + 4.5, 1.0, "B", 0),
+               ("+12V", cx + SPACER_DX / 2, cy - SPACER_DY / 2 + 4.5, 1.0, "B", 0),
+               ("LED-", cx + SPACER_DX / 2, cy + SPACER_DY / 2 - 4.5, 1.0, "B", 0)]
     return b
 
 

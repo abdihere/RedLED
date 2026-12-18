@@ -4,118 +4,9 @@
   (uuid "9c7c2fbe-5f19-53a7-9a63-1cf61acbb19a")
   (paper "A2")
   (title_block
-    (title "redled LED panel")
-    (rev "1")
-    (company "redled - reconstruction of the ZECI flicker LED stimulator")
-    (comment 1 "Generated from hardware/scripts/design.py - edit that file, not this one")
-    (comment 2 "Every pin carries a net label; labels with the same name are connected"))
+    (title "LED panel")
+    (rev "1"))
   (lib_symbols
-    (symbol "Connector_Generic:Conn_01x03"
-      (pin_names
-        (offset 1.016) hide)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "J"
-        (at 0 5.08 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Value" "Conn_01x03"
-        (at 0 -5.08 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "Datasheet" "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_keywords" "connector"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (property "ki_fp_filters" "Connector*:*_1x??_*"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
-      (symbol "Conn_01x03_1_1"
-        (rectangle
-          (start -1.27 -2.413)
-          (end 0 -2.667)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 0.127)
-          (end 0 -0.127)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 2.667)
-          (end 0 2.413)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
-        (rectangle
-          (start -1.27 3.81)
-          (end 1.27 -3.81)
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type background)))
-        (pin passive line
-          (at -5.08 2.54 0)
-          (length 3.81)
-          (name "Pin_1"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -5.08 0 0)
-          (length 3.81)
-          (name "Pin_2"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at -5.08 -2.54 0)
-          (length 3.81)
-          (name "Pin_3"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))))
     (symbol "Device:LED"
       (pin_numbers hide)
       (pin_names
@@ -304,6 +195,68 @@
               (font
                 (size 1.27 1.27))))
           (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Mechanical:MountingHole_Pad"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H"
+        (at 0 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MountingHole_Pad"
+        (at 0 4.445 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Mounting Hole with connection"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*Pad*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "MountingHole_Pad_0_1"
+        (circle
+          (center 0 1.27)
+          (radius 1.27)
+          (stroke
+            (width 1.27)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "MountingHole_Pad_1_1"
+        (pin input line
+          (at 0 -2.54 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
             (effects
               (font
                 (size 1.27 1.27)))))))
@@ -8427,68 +8380,172 @@
       (justify right bottom))
     (uuid "0c9c6690-f708-5392-896e-f27e9df703c1"))
   (symbol
-    (lib_id "Connector_Generic:Conn_01x03")
-    (at 520.7 236.22 0)
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 510.54 233.68 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "7d5abc06-95ca-53d8-94ca-0761909d06c0")
-    (property "Reference" "J1"
-      (at 523.24 231.14 0)
+    (uuid "bec1a3ee-e5a9-57c8-bccd-499118363b00")
+    (property "Reference" "H5"
+      (at 511.81 231.14 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "to controller"
-      (at 523.24 241.3 0)
+    (property "Value" "spacer M3"
+      (at 511.81 237.49 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-      (at 520.7 236.22 0)
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 510.54 233.68 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" "~"
-      (at 520.7 236.22 0)
+      (at 510.54 233.68 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "5f4064c9-1fb4-5a32-b5da-6c52ad485cd3"))
-    (pin "2"
-      (uuid "2ee90c98-ddff-5c5d-8aca-f4f9cb4cf7b3"))
-    (pin "3"
-      (uuid "c3a0e611-f15b-52c5-bbd8-1753c9c4bc0c"))
+      (uuid "93e74d86-f1c5-54b2-9f03-21697dd0919e"))
     (instances
       (project "redled-panel"
         (path "/9c7c2fbe-5f19-53a7-9a63-1cf61acbb19a"
-          (reference "J1")
+          (reference "H5")
+          (unit 1)))))
+  (label "CEN_K"
+    (at 510.54 236.22 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "6886b0c9-82c1-548b-b892-6d76cf84700d"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 518.16 233.68 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5b7c2a44-7bda-50a5-a5c6-67e6a49031e0")
+    (property "Reference" "H6"
+      (at 519.43 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3"
+      (at 519.43 237.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 518.16 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 518.16 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e9c293f8-79f5-5fc2-a5ea-9dbf83bd4705"))
+    (instances
+      (project "redled-panel"
+        (path "/9c7c2fbe-5f19-53a7-9a63-1cf61acbb19a"
+          (reference "H6")
           (unit 1)))))
   (label "+12V"
-    (at 515.62 233.68 180)
+    (at 518.16 236.22 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "5a24f2d0-0b78-5c1e-b5d2-1fd2fcd7e9a9"))
+    (uuid "c99ffba6-70cf-5fb6-bd31-cdfe97f4aad2"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 528.32 233.68 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "62ad84d7-7341-553c-bf78-310c8b49b7f9")
+    (property "Reference" "H7"
+      (at 529.59 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3"
+      (at 529.59 237.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 528.32 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 528.32 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "47dbc969-eccf-51bc-bc6b-6d878ffd8cba"))
+    (instances
+      (project "redled-panel"
+        (path "/9c7c2fbe-5f19-53a7-9a63-1cf61acbb19a"
+          (reference "H7")
+          (unit 1)))))
   (label "LED_K"
-    (at 515.62 236.22 180)
+    (at 528.32 236.22 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "e2e5b3d2-f290-5a79-b2a3-c74f2282a3bc"))
-  (label "CEN_K"
-    (at 515.62 238.76 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "462018a3-7329-546a-a829-2aaa9c2ba8cf"))
+    (uuid "0210b854-9360-5ba0-bd37-4639fb94433e"))
+  (symbol
+    (lib_id "Mechanical:MountingHole_Pad")
+    (at 535.94 233.68 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b688a6f7-fe53-554b-84a8-170c54359223")
+    (property "Reference" "H8"
+      (at 537.21 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "spacer M3 (mechanical)"
+      (at 537.21 237.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "redled:Spacer_M3_Pad5.6"
+      (at 535.94 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 535.94 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "75adb7be-1dfe-518a-8806-6bef501e4b1c"))
+    (instances
+      (project "redled-panel"
+        (path "/9c7c2fbe-5f19-53a7-9a63-1cf61acbb19a"
+          (reference "H8")
+          (unit 1)))))
+  (no_connect
+    (at 535.94 236.22)
+    (uuid "93973746-7e2e-5414-b0b5-b4dc23fbac94"))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 474.98 350.52 0)
@@ -8532,13 +8589,6 @@
         (size 1.27 1.27))
       (justify right bottom))
     (uuid "8d62507e-2afb-5913-bf87-37bf93bcffaf"))
-  (text "10 x 10 white 5 mm LEDs in 50 strings of 2 (Vf about 3.1 V each) with 330 ohm: about 17 mA per string,\n0.9 A for the whole panel at 12 V. Centre LED (3 mm) with 510 ohm, switched separately.\n+12V reaches the resistors through the back copper pour, LED_K the cathodes through the front pour."
-    (at 25.4 360.68 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "c141e742-021c-5a25-8a40-c7396c119797"))
   (sheet_instances
     (path "/"
       (page "1"))))
