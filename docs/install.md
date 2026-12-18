@@ -89,15 +89,15 @@ new code: activate and run `pip install .` again. To remove: delete
 The repository is a flake.
 
 ```
-nix run github:<owner>/redled            # the GUI (or: nix run . in a checkout)
-nix run github:<owner>/redled#cli -- --list
+nix run github:abdihere/RedLED            # the GUI (or: nix run . in a checkout)
+nix run github:abdihere/RedLED#cli -- --list
 ```
 
 Installed system-wide from your NixOS flake:
 
 ```nix
 {
-  inputs.redled.url = "github:<owner>/redled";
+  inputs.redled.url = "github:abdihere/RedLED";
   outputs = { nixpkgs, redled, ... }: {
     nixosConfigurations.<host> = nixpkgs.lib.nixosSystem {
       modules = [

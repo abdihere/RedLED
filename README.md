@@ -49,7 +49,7 @@ the LED panel, reconstructed from photos of the original, with USB-C on board.
    `sh firmware/scripts/flash.sh -c usbasp` on Linux. Details:
    [docs/flashing.md](docs/flashing.md).
 2. **Install the PC software**: `RedLED.exe` from the
-   [releases](../../releases) (Windows, no Python needed), the Linux binary, or
+   [releases](https://github.com/abdihere/RedLED/releases) (Windows, no Python needed), the Linux binary, or
    `pip install ./host`. See [docs/install.md](docs/install.md).
 3. **Connect the board's USB cable**, start RedLED Control, pick the port and
    press *Connect*.
