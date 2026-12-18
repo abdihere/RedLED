@@ -5,8 +5,16 @@ import queue
 import sys
 import threading
 import time
-import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+
+try:
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, ttk
+except ImportError:                         # Linux: Tk is a separate system package
+    sys.exit("This Python has no tkinter. Install it from your system's packages, then start again:\n"
+             "  Debian / Ubuntu:  sudo apt install python3-tk\n"
+             "  Fedora:           sudo dnf install python3-tkinter\n"
+             "  Arch:             sudo pacman -S tk\n"
+             "The virtual environment does not need to be recreated.")
 
 from . import __version__
 from . import protocol as P

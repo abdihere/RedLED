@@ -63,7 +63,8 @@ A virtual environment keeps the program and pyserial in one folder,
 separate from the system Python.
 
 ```
-sudo apt install python3-venv python3-tk      # Debian / Ubuntu (Fedora: python3-tkinter)
+sudo apt install python3-venv python3-tk      # Debian / Ubuntu
+# Fedora: sudo dnf install python3-tkinter     Arch: sudo pacman -S tk
 cd host
 python3 -m venv .venv
 . .venv/bin/activate
