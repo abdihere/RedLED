@@ -14,6 +14,10 @@
   pip install -e .[test]            # pyserial + pytest; -e: edits take effect at once
   ```
 
+On NixOS / with Nix: `nix develop` gives all of the above (Python with
+tkinter, pyserial and pytest, avr-gcc, avrdude, simavr). `nix build .#firmware`
+builds the hex, `nix build` the PC software.
+
 ## Firmware
 
 ```

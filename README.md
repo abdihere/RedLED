@@ -26,7 +26,10 @@ over USB.
 - Watchdog, brown-out reset, debounced buttons, flicker-free 333 Hz display.
 - Tested in an AVR simulator against the compiled firmware (42 checks).
 
-**RedLED Control** (`host/`) for Windows 7-11 and Linux
+**Hardware** (`hardware/`): KiCad schematics and PCBs of the controller and
+the LED panel, reconstructed from photos of the original, with USB-C on board.
+
+**RedLED Control** (`host/`) for Windows 7-11 and Linux (NixOS: flake)
 
 - Finds the board, connects, and detects the serial speed automatically.
 - Frequency, brightness, centre-LED sequence, panel lock, start/stop, timed runs.
@@ -63,6 +66,7 @@ No board at hand? Pick *SIM* in the port list, or run `redled-cli SIM --start`.
 | [docs/install.md](docs/install.md) | installing on Windows 7+ and Linux, USB drivers |
 | [docs/usage.md](docs/usage.md) | the GUI, the command line, the front panel |
 | [docs/hardware.md](docs/hardware.md) | the board, pins, USB connection |
+| [hardware/README.md](hardware/README.md) | the KiCad reconstruction: schematics, PCBs, gerbers |
 | [docs/flashing.md](docs/flashing.md) | programmer, fuses, flashing |
 | [docs/calibration.md](docs/calibration.md) | why and how the clock is calibrated |
 | [docs/data-format.md](docs/data-format.md) | the CSV and JSON files, analysis example |
@@ -82,5 +86,10 @@ host/
   tests/          pytest suite (runs against the simulated board)
   packaging/      PyInstaller builds for Windows and Linux
 docs/
+hardware/
+  controller/     KiCad project of the control board
+  panel/          KiCad project of the LED panel
+  scripts/        generator (design.py describes both boards)
 .github/workflows/ci.yml   builds and tests everything; releases on version tags
+flake.nix                  Nix / NixOS: package, app, dev shell, NixOS module
 ```

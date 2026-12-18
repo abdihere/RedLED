@@ -6,8 +6,9 @@ array driver (flicker + brightness) and a centre LED. The microcontroller's
 serial port goes to a USB-serial chip, so the board appears on the PC as a
 serial port (COMx on Windows, `/dev/ttyUSB0` or `/dev/ttyACM0` on Linux).
 
-> The pin map below comes from the manufacturer's firmware. Check it against
-> the schematic before changing the hardware.
+> The pin map below comes from the manufacturer's firmware. A KiCad
+> reconstruction of both boards built around it is in
+> [hardware/](../hardware/README.md).
 
 ## Pins
 

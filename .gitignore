@@ -22,3 +22,13 @@ redled_*.json
 *.swp
 .DS_Store
 Thumbs.db
+
+# KiCad
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.dsn
+*.ses
+*.freerouting.log
+_autosave-*
+result

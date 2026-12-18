@@ -84,6 +84,38 @@ Or without activating: `host/.venv/bin/redled-gui`. To update after pulling
 new code: activate and run `pip install .` again. To remove: delete
 `host/.venv`.
 
+### NixOS
+
+The repository is a flake.
+
+```
+nix run github:<owner>/redled            # the GUI (or: nix run . in a checkout)
+nix run github:<owner>/redled#cli -- --list
+```
+
+Installed system-wide from your NixOS flake:
+
+```nix
+{
+  inputs.redled.url = "github:<owner>/redled";
+  outputs = { nixpkgs, redled, ... }: {
+    nixosConfigurations.<host> = nixpkgs.lib.nixosSystem {
+      modules = [
+        redled.nixosModules.default
+        { programs.redled.enable = true; }
+      ];
+    };
+  };
+}
+```
+
+This installs RedLED Control (with a desktop entry), `redled-cli` and avrdude,
+and adds udev rules so the logged-in user can open CH340, CP2102, FTDI and
+Arduino serial ports and a USBasp programmer without joining `dialout`.
+
+A venv does not work on NixOS with the default Python, which has no tkinter;
+use the flake instead.
+
 ### Serial port permission
 
 On most distributions the port (`/dev/ttyUSB0` for CH340/CP210x/FTDI chips,
