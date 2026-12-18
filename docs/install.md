@@ -26,16 +26,22 @@ Settings (last port, recording folder) are kept in
 `%APPDATA%\redled\settings.json`. Recordings go to `Documents\redled` unless
 you choose another folder.
 
-### From source on Windows
+### From source on Windows, in a virtual environment
 
-Install Python 3.8.10 (the last version for Windows 7; any newer Python works
-on Windows 10/11), then in a command prompt:
+Install Python 3.8.10 (the last version for Windows 7; on Windows 10/11 any
+newer Python works; tick "tcl/tk" in the installer, it is on by default).
+Then in a command prompt:
 
 ```
 cd host
-py -m pip install .
+py -3.8 -m venv .venv
+.venv\Scripts\activate
+pip install .
 redled-gui
 ```
+
+Later: `host\.venv\Scripts\redled-gui.exe` starts it directly (make a desktop
+shortcut to it).
 
 ## Linux
 
@@ -51,21 +57,31 @@ chmod +x RedLED redled-cli
 The binaries are built on Ubuntu 22.04 and run on distributions with the same
 or a newer glibc (Ubuntu 22.04+, Debian 12+, Fedora 36+).
 
-### From source
+### From source, in a virtual environment
+
+A virtual environment keeps the program and pyserial in one folder,
+separate from the system Python.
 
 ```
-sudo apt install python3-tk python3-pip     # Debian / Ubuntu
+sudo apt install python3-venv python3-tk      # Debian / Ubuntu (Fedora: python3-tkinter)
 cd host
+python3 -m venv .venv
+. .venv/bin/activate
 pip install .
+redled-gui                                    # or: python -m redled
+```
+
+Later, to start it again:
+
+```
+cd host
+. .venv/bin/activate
 redled-gui
 ```
 
-### NixOS
-
-```
-nix-shell                     # in the repository root
-cd host && python -m redled   # the GUI
-```
+Or without activating: `host/.venv/bin/redled-gui`. To update after pulling
+new code: activate and run `pip install .` again. To remove: delete
+`host/.venv`.
 
 ### Serial port permission
 
@@ -75,9 +91,6 @@ On most distributions the port (`/dev/ttyUSB0` for CH340/CP210x/FTDI chips,
 ```
 sudo usermod -aG dialout $USER     # then log out and in again
 ```
-
-On NixOS add the user to `dialout` in `configuration.nix`
-(`users.users.<name>.extraGroups = [ "dialout" ];`).
 
 If the port vanishes a few seconds after plugging in, `brltty` (a braille
 display service on Ubuntu) has claimed the CH340 chip: `sudo apt remove brltty`.

@@ -15,7 +15,6 @@ The ready-made firmware is `firmware/prebuilt/redled.hex`.
   to `flash.bat`. A USBasp needs the WinUSB or libusbK driver, installed with
   Zadig.
 - **Debian / Ubuntu**: `sudo apt install avrdude`
-- **NixOS**: `nix-shell` in the repository root.
 
 ## 1. Fuses (once per chip)
 

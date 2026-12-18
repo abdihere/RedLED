@@ -83,5 +83,4 @@ host/
   packaging/      PyInstaller builds for Windows and Linux
 docs/
 .github/workflows/ci.yml   builds and tests everything; releases on version tags
-shell.nix                  development environment for NixOS / Nix
 ```

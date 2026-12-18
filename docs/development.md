@@ -4,8 +4,15 @@
 
 - Firmware: avr-gcc, avr-libc, avrdude, and for the tests simavr + libelf.
   Debian/Ubuntu: `sudo apt install gcc-avr avr-libc avrdude simavr libsimavr-dev libelf-dev`
-- PC software: Python 3.8 or newer with tkinter, pyserial, pytest.
-- NixOS: `nix-shell` in the repository root provides all of it.
+- PC software: Python 3.8 or newer with tkinter (Debian/Ubuntu:
+  `sudo apt install python3-venv python3-tk`), in a virtual environment:
+
+  ```
+  cd host
+  python3 -m venv .venv
+  . .venv/bin/activate              # Windows: .venv\Scripts\activate
+  pip install -e .[test]            # pyserial + pytest; -e: edits take effect at once
+  ```
 
 ## Firmware
 
@@ -53,7 +60,7 @@ no serial lines are dropped at 100 Hz.
 
 ```
 cd host
-pip install -e .[test]
+. .venv/bin/activate        # Windows: .venv\Scripts\activate
 pytest                      # runs against the simulated board, about 1 minute
 
 # against the real firmware in the simulator (Linux):

@@ -2,9 +2,10 @@
 # Builds dist/RedLED (GUI) and dist/redled-cli as single-file Linux binaries.
 # The binaries run on distributions with the same or a newer glibc than the
 # build machine, so build on the oldest system you need to support.
-# (NixOS: run from source with nix-shell instead; see docs/install.md.)
 #
-#   cd host && python3 -m venv .venv-build && . .venv-build/bin/activate
+#   cd host
+#   python3 -m venv .venv-build
+#   . .venv-build/bin/activate
 #   sh packaging/build_linux.sh
 set -e
 cd "$(dirname "$0")/.."
