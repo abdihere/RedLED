@@ -1,5 +1,5 @@
 ** Drc report for redled-controller.kicad_pcb **
-** Created on 2026-12-18 15:53:17 **
+** Created on 2026-12-18 15:54:17 **
 
 ** Found 4 DRC violations **
 [silk_overlap]: Silkscreen overlap
@@ -225,8 +225,8 @@
     @(78.8600 mm, 45.7923 mm): PTH pad A [ENC_A] of ENC1
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(62.9500 mm, 7.5281 mm): Pad A9 [VBUS] of J4 on F.Cu
-    @(67.8500 mm, 7.5281 mm): Pad A4 [VBUS] of J4 on F.Cu
+    @(62.9500 mm, 7.5281 mm): Pad B4 [VBUS] of J4 on F.Cu
+    @(67.8500 mm, 7.5281 mm): Pad B9 [VBUS] of J4 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(57.2250 mm, 10.3183 mm): Pad 1 [CC1] of R2 on B.Cu

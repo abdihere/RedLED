@@ -82,7 +82,6 @@ def make_library():
     _rect(fp, pcbnew.F_SilkS, -7.6, -10.6, 7.6, 10.6)
     _rect(fp, pcbnew.F_CrtYd, -7.75, -10.75, 7.75, 10.75, 0.05)
     _rect(fp, pcbnew.F_Fab, -7.5, -10.5, 7.5, 10.5, 0.1)
-    t = pcbnew.FP_TEXT(fp)
     fp.Reference().SetPos0(V(0, -12))
     fp.Value().SetPos0(V(0, 12))
     fp.Value().SetLayer(pcbnew.F_Fab)
@@ -142,15 +141,9 @@ def outline(board, b):
     W, H, r = b.width, b.height, 2.0
     segs = []
     # right edge goes down from (W, r) to (W, H - r), broken by slots
-    right = [r]
-    for (sx, sy, sw, sh) in sorted(b.slots, key=lambda s: s[1]):
-        right += [sy, None, sy + sh]          # None marks "go into the slot"
-    right.append(H - r)
-    pts = [(r, 0), (W - r, 0)]
     segs.append(("line", (r, 0), (W - r, 0)))
     segs.append(("arc", (W - r, 0), (W - r + r * math.sin(math.pi / 4), r - r * math.cos(math.pi / 4)), (W, r)))
     y = r
-    i = 1
     for (sx, sy, sw, sh) in sorted(b.slots, key=lambda s: s[1]):
         segs.append(("line", (W, y), (W, sy)))
         segs.append(("line", (W, sy), (sx, sy)))
