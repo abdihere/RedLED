@@ -1,5 +1,5 @@
 ** Drc report for redled-controller.kicad_pcb **
-** Created on 2026-12-18 15:54:17 **
+** Created on 2026-12-18 15:57:44 **
 
 ** Found 4 DRC violations **
 [silk_overlap]: Silkscreen overlap
@@ -18,7 +18,7 @@
     @(2.0000 mm, 0.0000 mm): Line on Edge.Cuts
     @(60.7000 mm, 1.4831 mm): Line on F.Silkscreen
 
-** Found 80 unconnected pads **
+** Found 83 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(14.7200 mm, 56.3194 mm): PTH pad 1 [VIN_RAW] of J1
@@ -214,7 +214,15 @@
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(58.7500 mm, 44.6808 mm): Pad 30 [RXD] of U2 on B.Cu
-    @(62.3100 mm, 16.6173 mm): Pad 2 [RXD] of U3 on B.Cu
+    @(56.6800 mm, 26.7433 mm): Pad 2 [RXD] of R30 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(56.6800 mm, 26.7433 mm): Pad 2 [RXD] of R30 on B.Cu
+    @(35.9850 mm, 6.7385 mm): PTH pad 2 [RXD] of J5
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(63.5800 mm, 16.6173 mm): Pad 3 [TXD] of U3 on B.Cu
+    @(38.5250 mm, 6.7385 mm): PTH pad 3 [TXD] of J5
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(57.9500 mm, 44.6808 mm): Pad 31 [TXD] of U2 on B.Cu
@@ -251,6 +259,10 @@
     Local override; Severity: error
     @(63.6500 mm, 7.5281 mm): Pad B5 [CC2] of J4 on F.Cu
     @(73.5750 mm, 10.3183 mm): Pad 1 [CC2] of R3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(56.6800 mm, 24.9183 mm): Pad 1 [CH_TXD] of R30 on B.Cu
+    @(62.3100 mm, 16.6173 mm): Pad 2 [CH_TXD] of U3 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(64.8500 mm, 16.6173 mm): Pad 4 [V3] of U3 on B.Cu

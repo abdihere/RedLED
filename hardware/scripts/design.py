@@ -33,6 +33,7 @@ class Board(object):
         self.holes = []               # (x, y) M3 mounting holes
         self.power_nets = {}          # net -> track width mm
         self.zones = ["GND"]
+        self.notes = []               # text placed on the schematic
 
     def add(self, *a, **k):
         p = Part(*a, **k)
@@ -124,7 +125,12 @@ def controller():
     a("U3", "Interface_USB:CH340C", "CH340C", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
       60.0, 17.0, 90, "B",
       {"VCC": "+5V", "GND": "GND", "V3": "V3", "UD+": "USB_DP", "UD-": "USB_DM",
-       "TXD": "RXD", "RXD": "TXD"}, sch=(100, 130))
+       "TXD": "CH_TXD", "RXD": "TXD"}, sch=(100, 130))
+    # CH340C TX reaches the MCU through 1k, so an adapter on J5 overrides it
+    a("R30", "Device:R", "1k", R0805, 52.0, 23.0, 90, "B", {"1": "CH_TXD", "2": "RXD"}, sch=(0, 0))
+    # serial header: Arduino Uno (or any 5 V USB-serial adapter) instead of USB-C
+    a("J5", "Connector_Generic:Conn_01x03", "SERIAL", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      33.0, 6.0, 90, "F", {"1": "GND", "2": "RXD", "3": "TXD"}, sch=(0, 0))
     a("C9", "Device:C", "100n", C0805, 52.0, 18.0, 90, "B", {"1": "+5V", "2": "GND"}, sch=(125, 150))
     a("C10", "Device:C", "100n", C0805, 68.0, 18.0, 90, "B", {"1": "V3", "2": "GND"}, sch=(135, 150))
 
@@ -185,8 +191,17 @@ def controller():
         ("LUMEN", 85.0, 60.5, 1.0, "F", 0),
         ("center led", 93.5, 50.0, 1.0, "F", 0),
         ("USB", 60.0, 10.0, 1.0, "F", 0),
+        ("SERIAL", 33.0, 2.6, 1.0, "F", 0),
+        ("G RX TX", 33.0, 9.4, 1.0, "F", 0),
     ]
     b.lines = [(27.0, 2.0, 27.0, 63.0, "F"), (66.0, 2.0, 66.0, 63.0, "F")]
+    b.notes = [
+        "J4 USB-C with U3 CH340C is the normal PC connection (38400 baud, 8N1).",
+        "J5 SERIAL instead: an Arduino Uno as USB-serial adapter (empty sketch, Uno RESET to GND):",
+        "  J5 GND to Uno GND,  J5 RX to Uno D1,  J5 TX to Uno D0.  Or any 5 V USB-serial adapter: RX to its TX, TX to its RX.",
+        "  R30 lets the adapter override U3, but leave the USB-C cable unplugged while J5 is used.",
+        "J3 PROG: ISP programming (USBasp, or an Arduino Uno running ArduinoISP): V=+5V G=GND R=RESET K=SCK I=MISO O=MOSI.",
+    ]
     scale(b, CTRL_W / 100.0, CTRL_H / 65.0)
 
     # The LED panel sits back to back on four metal spacers, which carry its

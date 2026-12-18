@@ -49,6 +49,11 @@ CP2102, FT232. Only RX, TX and GND are used:
 | RXD (PD0) | TX |
 | GND | GND |
 
+The reconstructed board (hardware/) has the USB-serial chip on board and a
+3-pin `SERIAL` header (`G RX TX`) for using an Arduino Uno or an external
+adapter instead: header RX to the Uno's D1 (TX of its USB chip), header TX to
+D0, GND to GND, with an empty sketch on the Uno and its RESET tied to GND.
+
 If the USB-serial circuit connects DTR to the ATmega's RESET (as on Arduino
 boards), opening the port would restart the board. The PC software opens the
 port with DTR and RTS off to avoid that, but Linux briefly raises DTR when a

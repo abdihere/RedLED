@@ -38,6 +38,8 @@ From the firmware (pin functions are unchanged, see `docs/hardware.md`):
 | HERTZ PB0, LUMEN PB4 | LEDs with 1 kΩ |
 | encoder PD2/PD3, MODE PD7, CENTRE PD6 | to GND, internal pull-ups |
 | serial PD0/PD1 | CH340C USB-serial, USB-C, powered from the board's 5 V (the port appears when the board is switched on) |
+| serial header J5 | `G RX TX` for an Arduino Uno used as adapter (empty sketch, RESET to GND: RX to D1, TX to D0) or any 5 V USB-serial adapter. The CH340C feeds RX through 1 kΩ, so the adapter overrides it; leave the USB-C cable out while J5 is in use |
+| PROG header J3 | ISP: USBasp, or an Arduino Uno running ArduinoISP (`V G R K I O` = 5 V, GND, RESET, SCK, MISO, MOSI) |
 
 Added: SS34 reverse-polarity diode, AMS1117-5.0 regulator, decoupling, 5.1 kΩ
 USB-C CC resistors.

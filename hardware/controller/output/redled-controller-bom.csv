@@ -12,6 +12,7 @@ qty,value,footprint,references,side
 1,12V in,BarrelJack_Horizontal,J1,front
 1,PROG,PinHeader_1x06_P2.54mm_Vertical,J3,front
 1,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,J4,front
+1,SERIAL,PinHeader_1x03_P2.54mm_Vertical,J5,front
 1,IRLZ44N,TO-220-3_Horizontal_TabDown,Q1,front
 3,BC807,SOT-23,Q2 Q3 Q4,back
 1,MMBT3904,SOT-23,Q5,back
@@ -19,7 +20,7 @@ qty,value,footprint,references,side
 2,10k,R_0805_2012Metric,R1 R26,back
 2,5.1k,R_0805_2012Metric,R2 R3,back
 7,220,R_0805_2012Metric,R10 R11 R12 R13 R14 R15 R16,back
-6,1k,R_0805_2012Metric,R20 R21 R22 R24 R28 R29,back
+7,1k,R_0805_2012Metric,R20 R21 R22 R24 R28 R29 R30,back
 1,100k,R_0805_2012Metric,R25,back
 1,1M,R_0805_2012Metric,R27,back
 1,power,SW_Rocker_KCD1_2pin,SW1,front

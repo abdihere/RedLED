@@ -164,6 +164,9 @@ def build(b, out_dir):
                    U(b.name, "flag", net), hide_ref=True)
         label(net, x, y, 90)
 
+    if getattr(b, "notes", None):
+        sch.append(["text", Q("\n".join(b.notes)), ["at", 25.4, snap(height - 45), 0],
+                    effects(justify=["left", "bottom"]), ["uuid", U(b.name, "notes")]])
     sch.append(["sheet_instances", ["path", Q("/"), ["page", Q("1")]]])
 
     path = os.path.join(out_dir, b.name + ".kicad_sch")
