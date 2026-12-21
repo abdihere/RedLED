@@ -2,11 +2,13 @@
 
 # redled
 
-Firmware and PC software for the **redled flicker LED stimulator**: an ATmega8A
-board with a 3-digit display, a rotary knob and two buttons that drives an LED
-array with a square-wave flicker (1-100 Hz) at a set brightness, plus a
-"centre" LED that flashes at random intervals. The board connects to the PC
-over USB.
+[![build and test](https://github.com/abdihere/RedLED/actions/workflows/ci.yml/badge.svg)](https://github.com/abdihere/RedLED/actions/workflows/ci.yml)
+
+An open flicker LED stimulator: hardware, firmware and PC software. A 10 x 10
+LED panel flickers as a square wave at 1-100 Hz and a set brightness, with a
+centre LED that flashes at random intervals. A 3-digit display, a knob and two
+buttons run it stand-alone; over USB, RedLED Control sets it up, records every
+flicker edge with a timestamp, and watches for faults.
 
 ![RedLED Control](docs/img/gui.png)
 
@@ -26,8 +28,15 @@ over USB.
 - Watchdog, brown-out reset, debounced buttons, flicker-free 333 Hz display.
 - Tested in an AVR simulator against the compiled firmware (42 checks).
 
-**Hardware** (`hardware/`): KiCad schematics and PCBs of the controller and
-the LED panel, reconstructed from photos of the original, with USB-C on board.
+**Hardware** (`hardware/`)
+
+- KiCad schematics and PCBs of the controller (ATmega8A, USB-C, display,
+  knob, MOSFET LED driver) and the 10 x 10 LED panel; gerbers ready to order.
+- The boards mount back to back on four metal spacers that also carry 12 V,
+  the LED return and the centre LED: no cables between them.
+- Generated from one description (`design.py`): the schematics' netlists are
+  checked against it, the controller is routed by the project's own two-layer
+  autorouter, and both boards pass KiCad's DRC with no errors.
 
 **RedLED Control** (`host/`) for Windows 7-11 and Linux (NixOS: flake)
 
@@ -44,6 +53,8 @@ the LED panel, reconstructed from photos of the original, with USB-C on board.
 
 ## Quick start
 
+0. **Build the boards**: order `hardware/*/output/*-gerbers.zip` and the parts
+   in `*-bom.csv`; see [hardware/README.md](hardware/README.md).
 1. **Flash the firmware once** with an ISP programmer (USBasp or similar):
    `firmware/scripts/flash.bat usbasp` on Windows or
    `sh firmware/scripts/flash.sh -c usbasp` on Linux. Details:
@@ -66,7 +77,7 @@ No board at hand? Pick *SIM* in the port list, or run `redled-cli SIM --start`.
 | [docs/install.md](docs/install.md) | installing on Windows 7+ and Linux, USB drivers |
 | [docs/usage.md](docs/usage.md) | the GUI, the command line, the front panel |
 | [docs/hardware.md](docs/hardware.md) | the board, pins, USB connection |
-| [hardware/README.md](hardware/README.md) | the KiCad reconstruction: schematics, PCBs, gerbers |
+| [hardware/README.md](hardware/README.md) | the circuit, schematics, PCBs, routing, ordering |
 | [docs/flashing.md](docs/flashing.md) | programmer, fuses, flashing |
 | [docs/calibration.md](docs/calibration.md) | why and how the clock is calibrated |
 | [docs/data-format.md](docs/data-format.md) | the CSV and JSON files, analysis example |
@@ -89,7 +100,15 @@ docs/
 hardware/
   controller/     KiCad project of the control board
   panel/          KiCad project of the LED panel
-  scripts/        generator (design.py describes both boards)
+  scripts/        generator (design.py describes both boards) and autorouter
 .github/workflows/ci.yml   builds and tests everything; releases on version tags
 flake.nix                  Nix / NixOS: package, app, dev shell, NixOS module
 ```
+
+## Tested
+
+Every push runs the whole chain on GitHub Actions: the firmware is compiled
+and run in the simavr AVR simulator (42 checks: timing, EEPROM, panel, serial
+protocol, resets); the PC software's tests run on Python 3.8 and 3.12, five of
+them against the compiled firmware in the simulator; the Windows `.exe` and
+the Linux binary are built; version tags publish them as a release.

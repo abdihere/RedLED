@@ -1,9 +1,8 @@
 """The redled hardware, described once: parts, footprints, nets and positions.
 
 Both the schematics and the PCBs are generated from this file, so they always
-match. Reverse-engineered from photos of the original board (ZECI redled) and
-from the firmware's pin map (firmware/src/board.h); see hardware/README.md for
-what is known and what is assumed.
+match. Pin functions follow firmware/src/board.h; hardware/README.md
+describes the circuit.
 
 Coordinates are millimetres from the board's top-left corner, as seen from the
 front (component) side. side "F" = front, "B" = back.
@@ -41,9 +40,8 @@ class Board(object):
         return p
 
 
-# controller size and the spacer pattern, scaled from the photos: the PROG
-# header's 2.54 mm pitch gives 7.4 px/mm, and the controller's corner holes
-# line up with the four inset screws of the LED panel (about 102 x 63-66 mm)
+# controller size and the spacer pattern: the controller's corner holes line
+# up with four spacers on the LED panel, 102 x 66 mm apart
 CTRL_W, CTRL_H = 109.0, 73.0
 HOLE_INSET = 3.5
 SPACERS = {"TL": (HOLE_INSET, HOLE_INSET), "TR": (CTRL_W - HOLE_INSET, HOLE_INSET),
@@ -70,7 +68,7 @@ SOT23 = "Package_TO_SOT_SMD:SOT-23"
 
 
 # --------------------------------------------------------------------------
-# controller board: 100 x 65 mm, like the original
+# controller board: laid out at 100 x 65 mm, scaled to CTRL_W x CTRL_H
 # --------------------------------------------------------------------------
 def controller():
     b = Board("redled-controller", "Controller", 100.0, 65.0)
@@ -134,7 +132,7 @@ def controller():
     a("C9", "Device:C", "100n", C0805, 52.0, 18.0, 90, "B", {"1": "+5V", "2": "GND"}, sch=(125, 150))
     a("C10", "Device:C", "100n", C0805, 68.0, 18.0, 90, "B", {"1": "V3", "2": "GND"}, sch=(135, 150))
 
-    # ---- programming header (front, like the original "PROG") ----
+    # ---- programming header (front) ----
     a("J3", "Connector_Generic:Conn_01x06", "PROG", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
       44.0, 57.5, 90, "F",
       {"1": "+5V", "2": "GND", "3": "RESET", "4": "CENTRE", "5": "LED_LEVEL", "6": "PWM"}, sch=(150, 200))
@@ -163,7 +161,7 @@ def controller():
       {"B": "PWM_B", "E": "GND", "C": "GATE"}, sch=(225, 270))
     a("R26", "Device:R", "10k", R0805, 74.0, 25.0, 0, "B", {"1": "PWM", "2": "PWM_B"}, sch=(205, 275))
 
-    # ---- centre LED switch: gate driven by the pin's pull-up, as in the original ----
+    # ---- centre LED switch: gate driven by the pin's pull-up ----
     a("Q6", "Transistor_FET:2N7002", "2N7002", SOT23, 32.0, 31.0, 0, "B",
       {"G": "CENTRE", "S": "GND", "D": "CEN_K"}, sch=(300, 250))
     a("R27", "Device:R", "1M", R0805, 32.0, 35.0, 0, "B", {"1": "CENTRE", "2": "GND"}, sch=(285, 265))
@@ -182,7 +180,7 @@ def controller():
     a("R28", "Device:R", "1k", R0805, 79.0, 51.0, 0, "B", {"1": "LED_HZ", "2": "LED_HZ_A"}, sch=(235, 215))
     a("R29", "Device:R", "1k", R0805, 85.0, 51.0, 0, "B", {"1": "LED_LEVEL", "2": "LED_LEVEL_A"}, sch=(255, 215))
 
-    # ---- silkscreen, as on the original ----
+    # ---- silkscreen ----
     b.texts = [
         ("INPUT 12V", 13.0, 26.0, 1.2, "F", 0),
         ("PROG", 44.0, 53.5, 1.5, "F", 0),

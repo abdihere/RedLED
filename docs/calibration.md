@@ -2,10 +2,9 @@
 
 ## Why
 
-The board has no crystal. Its RC oscillator was measured on one board running
-at 8.20 MHz instead of 8.00 MHz (2.5 % fast), so with the old firmware a
-"40 Hz" setting produced 38.98 Hz and the serial link was on the edge of
-failing. The factory calibration that the flash script installs brings the
+The board has no crystal. The ATmega8A's RC oscillator may be off by a few
+percent: a chip running at 8.20 MHz instead of 8.00 MHz would turn "40 Hz"
+into 41 Hz. The factory calibration that the flash script installs brings the
 chip close to 8 MHz (the datasheet allows ±3 %); that is enough for the serial
 link but not for the stimulus.
 

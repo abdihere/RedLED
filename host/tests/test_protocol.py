@@ -32,7 +32,7 @@ def test_parse_status():
 
 @pytest.mark.parametrize("line", [
     "U", "UD", "U123456", "R,UD", "R,X", "H0", "H101", "L51", "K2", "T100",
-    "Q,H40,L25,M1,S0,K0",                       # firmware 5 status
+    "Q,H40,L25,M1,S0,K0",                       # older firmware status
     "Q,V6,H6*bj,Si", "H6*bj", "\x91i\xa5", "", "X", "P2",
 ])
 def test_parse_garbled(line):

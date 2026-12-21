@@ -12,7 +12,7 @@ import time
 
 from . import protocol as P
 
-_OLD_STATUS = re.compile(r"Q,H\d+,L\d+,M[01],S[01],K[01]")     # firmware 5
+_OLD_STATUS = re.compile(r"Q,H\d+,L\d+,M[01],S[01],K[01]")     # older firmware
 # Rates near 38400 that USB-serial chips produce exactly or nearly
 # (2 MHz / n for 16 MHz AVR-based bridges; CH340, CP210x and FTDI get close).
 AUTO_BAUDS = [37037, 37736, 38400, 39216, 40000, 40816, 41667, 42553]
@@ -159,7 +159,7 @@ def auto_baud(ser, report=None):
         return best, results[best]["info"]
 
     if any(r["old_firmware"] for r in results.values()):
-        raise LinkError("This board runs the older firmware 5. Flash firmware 6 "
+        raise LinkError("This board runs an older firmware. Flash firmware 6 "
                         "(see docs/flashing.md).")
     total = sum(r["bytes"] for r in results.values())
     clean_lines = sum(r["clean"] for r in results.values())

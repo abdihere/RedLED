@@ -15,7 +15,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "docs", "img", "heade
 
 W, H = 1800, 640
 S = 4.3                                  # pixels per millimetre
-MASK = (0.79, 0.81, 0.76)                # pale solder mask, as on the original boards
+MASK = (0.79, 0.81, 0.76)                # pale solder mask
 SILK = (0.98, 0.98, 0.96)
 FONT = "DejaVu Sans"
 

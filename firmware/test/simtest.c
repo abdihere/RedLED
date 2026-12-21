@@ -378,7 +378,7 @@ int main(int argc, char **argv)
     mark = nlines;
     curn = 0;
     {
-        /* leftovers of firmware 5 at addresses 0-1 must not be taken as calibration */
+        /* leftovers of older firmware at addresses 0-1 must not be taken as calibration */
         uint8_t old[2] = {0xA5, 40};
         avr_eeprom_desc_t d = {.ee = old, .offset = 0, .size = 2};
         avr_ioctl(avr, AVR_IOCTL_EEPROM_SET, &d);

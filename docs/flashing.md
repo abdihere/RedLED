@@ -64,7 +64,7 @@ Remove the programmer, connect the board over USB, start RedLED Control and
 connect. The status bar should say *firmware 6*. The first time, calibrate the
 clock ([calibration.md](calibration.md)).
 
-If RedLED Control reports *"This board runs the older firmware 5"*, the
+If RedLED Control reports *"This board runs an older firmware"*, the
 flashing did not happen.
 
 ## Building the firmware yourself

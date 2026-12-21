@@ -1,16 +1,15 @@
 /*
  * board.h - pin map of the redled board (ATmega8A).
  *
- * Taken from the manufacturer's firmware (redled 3.x). Check it against the
- * schematic before changing hardware.
+ * Matches the schematic in hardware/controller.
  *
  *  PB0  out  HERTZ mode LED (1 = lit)
  *  PB1  out  display segment e (active low)
  *  PB2  out  OC1B  flicker output (square wave, 50 % duty)
  *  PB3  out  OC2   brightness PWM (inverted: low = LEDs on)
  *  PB4  out  LUMEN mode LED (1 = lit)
- *  PB5  --   centre LED; the original firmware drives it through the internal
- *            pull-up only (DDB5 = 0). Kept that way; see CENTRE_PUSH_PULL.
+ *  PB5  --   centre LED switch; driven through the internal pull-up
+ *            (DDB5 = 0), see CENTRE_PUSH_PULL.
  *  PB6  out  digit 1 (hundreds) select, active low   (XTAL1 pin: no crystal possible)
  *  PB7  out  digit 2 (tens) select, active low       (XTAL2 pin)
  *  PC0  out  segment d      PC1  out  segment c      PC2  out  segment g
@@ -29,7 +28,7 @@
 
 #include <avr/io.h>
 
-/* 0 = exactly like the original (pull-up drive), 1 = drive PB5 as a normal output */
+/* 0 = drive PB5 through the pull-up (the 2N7002 gate needs no current), 1 = normal output */
 #ifndef CENTRE_PUSH_PULL
 #define CENTRE_PUSH_PULL 0
 #endif

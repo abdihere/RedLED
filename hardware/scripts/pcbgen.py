@@ -1,7 +1,9 @@
-"""Build, autoroute and check the redled PCBs (KiCad 7 + Freerouting).
+"""Build, route and check the redled PCBs (KiCad 7).
 
   python3 pcbgen.py controller        # or: panel, all
-  FREEROUTING=/path/freerouting.jar python3 pcbgen.py all
+
+The controller is routed by gridroute (a two-layer maze router with rip-up,
+in gridroute.c/.py) with GND on both copper pours; the panel by rule.
 
 Output: hardware/<board>/<name>.kicad_pcb (+ .kicad_pro, fp-lib-table) and
 hardware/<board>/output/ (DRC report, gerbers, drill, SVG/PNG views).
@@ -19,12 +21,12 @@ os.environ.setdefault("KICAD7_SYMBOL_DIR", "/usr/share/kicad/symbols")
 import pcbnew  # noqa: E402
 
 import design
+import gridroute
 import symlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.dirname(HERE)
 LIB = os.path.join(HW, "lib", "redled.pretty")
-FREEROUTING = os.environ.get("FREEROUTING", "")
 
 
 def mm(v):
@@ -261,7 +263,7 @@ def build(b, out_dir):
 
 
 def write_project(b, out_dir):
-    classes = [{"name": "Default", "clearance": 0.2, "track_width": 0.25, "via_diameter": 0.6,
+    classes = [{"name": "Default", "clearance": 0.15, "track_width": 0.2, "via_diameter": 0.6,
                 "via_drill": 0.3, "diff_pair_gap": 0.25, "diff_pair_width": 0.2,
                 "microvia_diameter": 0.3, "microvia_drill": 0.1, "wire_width": 6, "bus_width": 12,
                 "line_style": 0, "pcb_color": "rgba(0, 0, 0, 0.000)",
@@ -271,11 +273,11 @@ def write_project(b, out_dir):
         cname = "W%03d" % int(round(w * 100))
         if not any(c["name"] == cname for c in classes):
             c = dict(classes[0])
-            c.update(name=cname, track_width=w, clearance=0.25, via_diameter=0.8, via_drill=0.4)
+            c.update(name=cname, track_width=w, clearance=0.2, via_diameter=0.8, via_drill=0.4)
             classes.append(c)
         patterns.append({"netclass": cname, "pattern": netname})
     pro = {
-        "board": {"design_settings": {"rules": {"min_clearance": 0.2, "min_track_width": 0.2,
+        "board": {"design_settings": {"rules": {"min_clearance": 0.15, "min_resolved_spokes": 1, "min_track_width": 0.2,
                                                 "min_via_diameter": 0.6, "min_through_hole_diameter": 0.3,
                                                 "min_copper_edge_clearance": 0.4}}},
         "meta": {"filename": b.name + ".kicad_pro", "version": 1},
@@ -293,78 +295,8 @@ def write_project(b, out_dir):
 
 
 # ---------------------------------------------------------------------------
-# autorouting
+# panel routing
 # ---------------------------------------------------------------------------
-def route(path, passes=40):
-    board = pcbnew.LoadBoard(path)
-    dsn = path.replace(".kicad_pcb", ".dsn")
-    ses = path.replace(".kicad_pcb", ".ses")
-    if os.path.exists(ses):
-        os.remove(ses)
-    if not pcbnew.ExportSpecctraDSN(board, dsn):
-        raise SystemExit("DSN export failed")
-    cmd = ["java", "-Djava.awt.headless=true", "-jar", FREEROUTING, "-de", dsn, "-do", ses,
-           "-mp", str(passes)]
-    print("  freerouting ...", flush=True)
-    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600,
-                       universal_newlines=True)
-    if not os.path.exists(ses):
-        print(r.stdout[-3000:])
-        raise SystemExit("Freerouting produced no session file")
-    n_tracks, n_vias = import_ses(board, ses)
-    print("  imported %d track segments, %d vias" % (n_tracks, n_vias))
-    with open(path.replace(".kicad_pcb", ".freerouting.log"), "w") as f:
-        f.write(r.stdout)
-    pcbnew.SaveBoard(path, board)
-    return board
-
-
-def import_ses(board, ses):
-    root = symlib.parse(open(ses).read())[0]
-    routes = symlib.first(root, "routes")
-    res = symlib.first(routes, "resolution")
-    unit, per = res[1], float(res[2])
-    to_mm = {"um": 0.001, "mm": 1.0, "mil": 0.0254, "inch": 25.4}[unit] / per
-    nets = {n.GetNetname(): n for n in board.GetNetsByName().values()}
-    vias = {}
-    lib = symlib.first(routes, "library_out")
-    if lib:
-        for ps in symlib.find(lib, "padstack"):
-            m = re.search(r"_(\d+):(\d+)_um", ps[1])
-            if m:
-                vias[ps[1]] = (int(m.group(1)) / 1000.0, int(m.group(2)) / 1000.0)
-    layers = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
-    nt = nv = 0
-    for netnode in symlib.find(symlib.first(routes, "network_out"), "net"):
-        net = nets.get(str(netnode[1]))
-        for w in symlib.find(netnode, "wire"):
-            path = symlib.first(w, "path")
-            layer, width = layers[path[1]], float(path[2]) * to_mm
-            pts = [(float(path[i]) * to_mm, -float(path[i + 1]) * to_mm) for i in range(3, len(path) - 1, 2)]
-            for a, b in zip(pts, pts[1:]):
-                t = pcbnew.PCB_TRACK(board)
-                t.SetStart(V(*a))
-                t.SetEnd(V(*b))
-                t.SetWidth(mm(width))
-                t.SetLayer(layer)
-                if net:
-                    t.SetNet(net)
-                board.Add(t)
-                nt += 1
-        for v in symlib.find(netnode, "via"):
-            dia, drill = vias.get(v[1], (0.6, 0.3))
-            via = pcbnew.PCB_VIA(board)
-            via.SetPosition(V(float(v[2]) * to_mm, -float(v[3]) * to_mm))
-            via.SetWidth(mm(dia))
-            via.SetDrill(mm(drill))
-            via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
-            if net:
-                via.SetNet(net)
-            board.Add(via)
-            nv += 1
-    return nt, nv
-
-
 def add_track(board, net, layer, pts, width):
     for a, b in zip(pts, pts[1:]):
         t = pcbnew.PCB_TRACK(board)
@@ -428,10 +360,87 @@ def pours(board, b, layers_nets):
         z.SetMinThickness(mm(0.25))
         z.SetThermalReliefGap(mm(0.4))
         z.SetThermalReliefSpokeWidth(mm(0.5))
-        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+
+
+def dedupe_vias(board):
+    seen = set()
+    for t in list(board.GetTracks()):
+        if isinstance(t, pcbnew.PCB_VIA):
+            k = (t.GetPosition().x, t.GetPosition().y, t.GetNetCode())
+            if k in seen:
+                board.Delete(t)
+            seen.add(k)
+
+
+def _box(item, grow=0.0):
+    bb = item.GetBoundingBox()
+    g = mm(grow)
+    return (bb.GetLeft() - g, bb.GetTop() - g, bb.GetRight() + g, bb.GetBottom() + g)
+
+
+def _hit(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def clean_silk(board):
+    """Keep reference and board texts off pads, vias, the board edge and other
+    silk: each moves to the nearest free spot, or is hidden if there is none.
+    Footprint outlines stay as in the library; where they cross a pad the
+    gerber export clips them at the solder mask opening."""
+    F_SILK, B_SILK = pcbnew.F_SilkS, pcbnew.B_SilkS
+    e = board.GetBoardEdgesBoundingBox()
+    m = mm(0.3)
+    inner = (e.GetLeft() + m, e.GetTop() + m, e.GetRight() - m, e.GetBottom() - m)
+    vias = [_box(t, 0.15) for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
+
+    def copper(mask_layer):
+        out = []
+        for f in board.GetFootprints():
+            for p in f.Pads():
+                if p.IsOnLayer(mask_layer):
+                    out.append((f.GetReference(), _box(p, 0.15)))
+        return out + [(None, v) for v in vias]
+    obstacles = {F_SILK: copper(pcbnew.F_Mask), B_SILK: copper(pcbnew.B_Mask)}
+
+    def clear(item, own=None, extra=()):
+        bb = _box(item)
+        if bb[0] < inner[0] or bb[1] < inner[1] or bb[2] > inner[2] or bb[3] > inner[3]:
+            return False
+        if any(ref != own and _hit(o, bb) for ref, o in obstacles[item.GetLayer()]):
+            return False
+        return not any(_hit(o, bb) for o in extra)
+
+    placed = {F_SILK: [], B_SILK: []}            # texts: board texts first, then references
+    for f in board.GetFootprints():
+        for g in f.GraphicalItems():
+            if g.GetLayer() in placed and not isinstance(g, pcbnew.PCB_TEXT):
+                placed[g.GetLayer()].append(_box(g))
+    for g in board.GetDrawings():
+        if isinstance(g, pcbnew.PCB_TEXT) and g.GetLayer() in placed:
+            place_text(g, None, clear, placed)
+    for f in board.GetFootprints():
+        r = f.Reference()
+        if r.IsVisible() and r.GetLayer() in placed:
+            place_text(r, None, clear, placed)
+
+
+def place_text(t, own, clear, placed):
+    layer = t.GetLayer()
+    home = t.GetPosition()
+    tries = [(0, 0)] + [(dx * r, dy * r) for r in (1.0, 1.6, 2.2, 2.8, 3.6, 4.5, 5.5)
+                        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0),
+                                       (-1, -1), (1, -1), (-1, 1), (1, 1))]
+    for dx, dy in tries:
+        t.SetPosition(pcbnew.VECTOR2I(home.x + int(dx * 1e6), home.y + int(dy * 1e6)))
+        if clear(t, own, placed[layer]):
+            placed[layer].append(_box(t))
+            return
+    t.SetPosition(home)
+    t.SetVisible(False)
 
 
 # ---------------------------------------------------------------------------
@@ -492,14 +501,20 @@ def run(which):
     path, _ = build(b, out_dir)
     if which == "panel":
         board = route_panel(path)
-    elif os.environ.get("FREEROUTING"):
-        board = route(path)               # optional: needs the Freerouting autorouter
     else:
         board = pcbnew.LoadBoard(path)
+        gridroute.fanout(board, b.power_nets, "GND")
+        gridroute.autoroute(board, b.power_nets, skip=("GND",))
     zones = [(pcbnew.F_Cu, "GND"), (pcbnew.B_Cu, "GND")] if which == "controller" else \
             [(pcbnew.F_Cu, "LED_K"), (pcbnew.B_Cu, "+12V")]
     pours(board, b, zones)
+    if which == "controller":
+        gridroute.stitch(board, b.power_nets, "GND",
+                         fill=lambda: pcbnew.ZONE_FILLER(board).Fill(board.Zones()))
+    dedupe_vias(board)
+    clean_silk(board)
     pcbnew.SaveBoard(path, board)
+    write_project(b, out_dir)             # SaveBoard rewrites the project file without the net classes
     out = os.path.join(out_dir, "output")
     os.makedirs(out, exist_ok=True)
     txt, counts = drc(path, out)
