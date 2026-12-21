@@ -35,6 +35,7 @@
           '';
           meta = {
             description = "Control, monitoring and recording for the redled flicker LED stimulator";
+            license = pkgs.lib.licenses.mit;
             mainProgram = "redled-gui";
             platforms = pkgs.lib.platforms.linux;
           };

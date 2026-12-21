@@ -112,3 +112,9 @@ and run in the simavr AVR simulator (42 checks: timing, EEPROM, panel, serial
 protocol, resets); the PC software's tests run on Python 3.8 and 3.12, five of
 them against the compiled firmware in the simulator; the Windows `.exe` and
 the Linux binary are built; version tags publish them as a release.
+
+## Licence
+
+Firmware, PC software, scripts and documentation: [MIT](LICENSE).
+Hardware (`hardware/`: schematics, PCB layouts, footprints, gerbers):
+[CERN-OHL-P v2](hardware/LICENSE).

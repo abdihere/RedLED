@@ -7,6 +7,7 @@ name = "redled"
 version = "1.0.0"
 description = "Control, monitoring and logging for the redled flicker LED stimulator"
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.8"          # 3.8 is the last Python that runs on Windows 7
 dependencies = ["pyserial>=3.4"]
 classifiers = [

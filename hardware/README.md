@@ -105,3 +105,8 @@ Schematic* works as usual.
 Upload `*/output/*-gerbers.zip` to any PCB maker: 2 layers, 1.6 mm, 1 oz,
 HASL. The finest features are 0.15 mm clearance and the 0.5 mm pitch of the
 USB-C connector, within every standard process. Parts: `*/output/*-bom.csv`.
+
+## Licence
+
+The hardware design files are released under the
+[CERN Open Hardware Licence v2 - Permissive](LICENSE) (CERN-OHL-P-2.0).
